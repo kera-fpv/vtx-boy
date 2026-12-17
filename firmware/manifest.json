@@ -1,0 +1,47 @@
+{
+  "version": "4.1",
+  "targets": {
+    "tx": {
+      "id": "tx",
+      "title": "TX（機体カメラ送信側）",
+      "board": "Seeed Studio XIAO ESP32S3 Sense",
+      "chip": "esp32s3",
+      "flashSize": 8388608,
+      "hint": "カメラ基板＋U.FLアンテナ付きの XIAO ESP32S3 Sense を USB-C でPCに接続してください。",
+      "segments": [
+        { "name": "bootloader.bin", "offset": 0,     "url": "./firmware/tx/bootloader.bin" },
+        { "name": "partitions.bin", "offset": 32768, "url": "./firmware/tx/partitions.bin" },
+        { "name": "boot_app0.bin",  "offset": 57344, "url": "./firmware/common/boot_app0.bin" },
+        { "name": "firmware.bin",   "offset": 65536, "url": "./firmware/tx/firmware.bin" }
+      ]
+    },
+    "rx_rf": {
+      "id": "rx_rf",
+      "title": "RX-RF（地上受信・USB-OTG側）",
+      "board": "Seeed Studio XIAO ESP32S3",
+      "chip": "esp32s3",
+      "flashSize": 8388608,
+      "hint": "地上受信用の XIAO ESP32S3 を USB-C でPCに接続してください（※VRXベイからは必ず外した状態で接続）。",
+      "segments": [
+        { "name": "bootloader.bin", "offset": 0,     "url": "./firmware/rx_rf/bootloader.bin" },
+        { "name": "partitions.bin", "offset": 32768, "url": "./firmware/rx_rf/partitions.bin" },
+        { "name": "boot_app0.bin",  "offset": 57344, "url": "./firmware/common/boot_app0.bin" },
+        { "name": "firmware.bin",   "offset": 65536, "url": "./firmware/rx_rf/firmware.bin" }
+      ]
+    },
+    "rx_cvbs": {
+      "id": "rx_cvbs",
+      "title": "RX-CVBS（アナログ映像出力側）",
+      "board": "M5Stack ATOM Lite (初代 ESP32-PICO-D4)",
+      "chip": "esp32",
+      "flashSize": 4194304,
+      "hint": "アナログゴーグル併用時のみ必要です。四角い M5Stack ATOM Lite をゴーグルから外して USB-C 接続してください。",
+      "segments": [
+        { "name": "bootloader.bin", "offset": 4096,  "url": "./firmware/rx_cvbs/bootloader.bin" },
+        { "name": "partitions.bin", "offset": 32768, "url": "./firmware/rx_cvbs/partitions.bin" },
+        { "name": "boot_app0.bin",  "offset": 57344, "url": "./firmware/common/boot_app0.bin" },
+        { "name": "firmware.bin",   "offset": 65536, "url": "./firmware/rx_cvbs/firmware.bin" }
+      ]
+    }
+  }
+}

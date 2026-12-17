@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" font-family="'Noto Sans JP', 'JetBrains Mono', sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#11182d"/>
+    </linearGradient>
+    <linearGradient id="pcbDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2436"/>
+      <stop offset="100%" stop-color="#121622"/>
+    </linearGradient>
+    <linearGradient id="fcPcb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#183049"/>
+      <stop offset="100%" stop-color="#0f1f32"/>
+    </linearGradient>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(130,155,255,0.07)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="940" height="500" rx="18" fill="url(#bgGrad)"/>
+  <rect width="940" height="500" rx="18" fill="url(#grid)"/>
+
+  <!-- Title Bar -->
+  <rect x="24" y="20" width="892" height="44" rx="10" fill="rgba(92,61,196,0.22)" stroke="rgba(125,94,255,0.35)"/>
+  <text x="42" y="48" fill="#ffffff" font-size="16" font-weight="700">機体側（VTX）配線イラスト ①：フライトコントローラー接続（デジタルOSD表示あり）</text>
+  <text x="896" y="47" fill="#00e5ff" font-size="12" font-family="monospace" text-anchor="end">4 WIRES / UART MSP</text>
+
+  <!-- ==================== LEFT: FLIGHT CONTROLLER (FC) ==================== -->
+  <g transform="translate(45, 106)">
+    <!-- FC Board (widened so MCU on left & solder pad labels on right have ample separation) -->
+    <rect x="0" y="16" width="272" height="252" rx="22" fill="url(#fcPcb)" stroke="#2f5a88" stroke-width="2.5"/>
+    <!-- Mounting holes with silicone gummies -->
+    <circle cx="24" cy="40" r="10" fill="#ff3b5c" opacity="0.85"/><circle cx="24" cy="40" r="5" fill="#0b1020"/>
+    <circle cx="248" cy="40" r="10" fill="#ff3b5c" opacity="0.85"/><circle cx="248" cy="40" r="5" fill="#0b1020"/>
+    <circle cx="24" cy="244" r="10" fill="#ff3b5c" opacity="0.85"/><circle cx="24" cy="244" r="5" fill="#0b1020"/>
+    <circle cx="248" cy="244" r="10" fill="#ff3b5c" opacity="0.85"/><circle cx="248" cy="244" r="5" fill="#0b1020"/>
+
+    <!-- Forward Arrow at Top Center -->
+    <polygon points="136,30 127,45 145,45" fill="#00e5ff" opacity="0.75"/>
+
+    <!-- MCU Chip placed cleanly on the LEFT half (x=22..120, center x=71) -->
+    <rect x="22" y="92" width="98" height="92" rx="8" fill="#111622" stroke="#3c4b66" stroke-width="1.5"/>
+    <circle cx="33" cy="103" r="3" fill="#69779b"/>
+    <text x="71" y="135" fill="#dce6ff" font-size="12" font-weight="700" text-anchor="middle">FLIGHT</text>
+    <text x="71" y="152" fill="#dce6ff" font-size="11.5" font-weight="700" text-anchor="middle">CONTROLLER</text>
+
+    <!-- Firmware Tag neatly positioned below MCU away from all right-side pad labels -->
+    <rect x="44" y="230" width="172" height="22" rx="11" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.38)"/>
+    <text x="130" y="245" fill="#00e5ff" font-size="10.5" font-family="monospace" font-weight="700" text-anchor="middle">Betaflight / ArduPilot</text>
+
+    <!-- Solder Pads on Right Edge of FC (x=238..262, labels end at x=230 -> extend left only to ~142) -->
+    <!-- 5V BEC (local y=72..90, mid=81 -> global y=187) -->
+    <rect x="238" y="72" width="24" height="18" rx="4" fill="#d9a84e" stroke="#fff2cc" stroke-width="1"/>
+    <text x="230" y="85" fill="#ff8599" font-size="12" font-weight="700" text-anchor="end">5V (BEC)</text>
+    <!-- GND (local y=112..130, mid=121 -> global y=227) -->
+    <rect x="238" y="112" width="24" height="18" rx="4" fill="#d9a84e" stroke="#fff2cc" stroke-width="1"/>
+    <text x="230" y="125" fill="#b7c3e0" font-size="12" font-weight="700" text-anchor="end">GND</text>
+    <!-- UART TX (local y=156..174, mid=165 -> global y=271) -->
+    <rect x="238" y="156" width="24" height="18" rx="4" fill="#d9a84e" stroke="#fff2cc" stroke-width="1"/>
+    <text x="230" y="169" fill="#00e5ff" font-size="12" font-weight="700" text-anchor="end">空きUART TX</text>
+    <!-- UART RX (local y=196..214, mid=205 -> global y=311) -->
+    <rect x="238" y="196" width="24" height="18" rx="4" fill="#d9a84e" stroke="#fff2cc" stroke-width="1"/>
+    <text x="230" y="209" fill="#7cff3a" font-size="12" font-weight="700" text-anchor="end">空きUART RX</text>
+
+    <text x="136" y="292" fill="#9aa7c7" font-size="12.5" font-weight="700" text-anchor="middle">フライトコントローラー (FC)</text>
+  </g>
+
+  <!-- ==================== RIGHT: XIAO ESP32S3 SENSE (TX) ==================== -->
+  <g transform="translate(600, 95)">
+    <!-- USB-C Connector at Top -->
+    <rect x="66" y="0" width="58" height="26" rx="5" fill="#c7d0e0" stroke="#7d8aa5" stroke-width="1.5"/>
+    <text x="95" y="17" fill="#1a2030" font-size="10" font-weight="700" font-family="monospace" text-anchor="middle">USB-C</text>
+
+    <!-- Main XIAO PCB -->
+    <rect x="20" y="20" width="150" height="246" rx="16" fill="url(#pcbDark)" stroke="#4c5a7a" stroke-width="2.5"/>
+
+    <!-- Tiny BOOT & RESET tactile buttons -->
+    <rect x="38" y="28" width="16" height="12" rx="2" fill="#d9a84e"/>
+    <text x="46" y="51" fill="#9aa7c7" font-size="9" font-family="monospace" text-anchor="middle">B</text>
+    <rect x="136" y="28" width="16" height="12" rx="2" fill="#d9a84e"/>
+    <text x="144" y="51" fill="#9aa7c7" font-size="9" font-family="monospace" text-anchor="middle">R</text>
+
+    <!-- Left 7 Pads (D0..D6) -->
+    <g fill="#6d5d39" stroke="#9b8452" stroke-width="1">
+      <rect x="14" y="60" width="16" height="14" rx="3"/>
+      <rect x="14" y="84" width="16" height="14" rx="3"/>
+      <rect x="14" y="108" width="16" height="14" rx="3"/>
+      <rect x="14" y="132" width="16" height="14" rx="3"/>
+      <rect x="14" y="156" width="16" height="14" rx="3"/>
+      <rect x="14" y="180" width="16" height="14" rx="3"/>
+    </g>
+    <!-- Active D6 (TX) Pad (global x=612, y=307) -->
+    <rect x="12" y="204" width="20" height="16" rx="3" fill="#ffd25a" stroke="#ffffff" stroke-width="1.5"/>
+    <g font-family="monospace" font-size="10" fill="#69779b">
+      <text x="36" y="71">D0</text>
+      <text x="36" y="95">D1</text>
+      <text x="36" y="119">D2</text>
+      <text x="36" y="143">D3</text>
+      <text x="36" y="167">D4</text>
+      <text x="36" y="191">D5</text>
+      <text x="36" y="216" fill="#7cff3a" font-weight="700" font-size="11.5">D6 (TX)</text>
+    </g>
+
+    <!-- Right 7 Pads (5V, GND, 3V3, D10..D7) -->
+    <!-- Active 5V (global x=778, y=163) -->
+    <rect x="158" y="60" width="20" height="16" rx="3" fill="#ffd25a" stroke="#ffffff" stroke-width="1.5"/>
+    <!-- Active GND (global x=778, y=187) -->
+    <rect x="158" y="84" width="20" height="16" rx="3" fill="#ffd25a" stroke="#ffffff" stroke-width="1.5"/>
+    <g fill="#6d5d39" stroke="#9b8452" stroke-width="1">
+      <rect x="160" y="108" width="16" height="14" rx="3"/>
+      <rect x="160" y="132" width="16" height="14" rx="3"/>
+      <rect x="160" y="156" width="16" height="14" rx="3"/>
+      <rect x="160" y="180" width="16" height="14" rx="3"/>
+    </g>
+    <!-- Active D7 (RX) (global x=778, y=307) -->
+    <rect x="158" y="204" width="20" height="16" rx="3" fill="#ffd25a" stroke="#ffffff" stroke-width="1.5"/>
+    <g font-family="monospace" font-size="10" fill="#69779b" text-anchor="end">
+      <text x="152" y="72" fill="#ff6b86" font-weight="700" font-size="11.5">5V</text>
+      <text x="152" y="96" fill="#cbd5f0" font-weight="700" font-size="11.5">GND</text>
+      <text x="154" y="119">3V3</text>
+      <text x="154" y="143">D10</text>
+      <text x="154" y="167">D9</text>
+      <text x="154" y="191">D8</text>
+      <text x="152" y="216" fill="#00e5ff" font-weight="700" font-size="11.5">D7 (RX)</text>
+    </g>
+
+    <!-- Sense Camera Expansion Module in middle -->
+    <rect x="57" y="98" width="76" height="84" rx="10" fill="#0c0f18" stroke="#6242c9" stroke-width="2"/>
+    <circle cx="95" cy="134" r="23" fill="#1c2233" stroke="#7d5eff" stroke-width="2"/>
+    <circle cx="95" cy="134" r="12" fill="#070a12" stroke="#00e5ff" stroke-width="1.2"/>
+    <circle cx="91" cy="130" r="3.5" fill="#99f3ff" opacity="0.8"/>
+    <text x="95" y="173" fill="#d5c7ff" font-size="9" font-family="monospace" text-anchor="middle">SENSE CAM</text>
+
+    <!-- U.FL Antenna Connector & Attached Dipole Antenna -->
+    <circle cx="95" cy="244" r="8" fill="#ffd25a" stroke="#b38822" stroke-width="2"/>
+    <circle cx="95" cy="244" r="3" fill="#222"/>
+    <path d="M 95 244 Q 95 288 156 292" fill="none" stroke="#262d3d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 95 244 Q 95 288 156 292" fill="none" stroke="#7cff3a" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="152" y="276" width="84" height="30" rx="5" fill="#141926" stroke="#7cff3a" stroke-width="1.5"/>
+    <text x="194" y="295" fill="#7cff3a" font-size="10" font-weight="700" text-anchor="middle">付属アンテナ必須</text>
+
+    <text x="95" y="316" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">TX: XIAO ESP32S3 Sense</text>
+  </g>
+
+  <!-- ==================== COLOR-CODED WIRES (NO LABEL OVERLAPS!) ==================== -->
+  <!-- 1. 5V Wire (Red) : FC(307, 187) -> routes over top -> XIAO Right 5V(778, 163) -->
+  <path d="M 307 187 L 368 187 L 368 82 L 816 82 L 816 163 L 778 163" fill="none" stroke="#ff3b5c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="438" y="69" width="156" height="24" rx="12" fill="#2a101b" stroke="#ff3b5c"/>
+  <text x="516" y="85" fill="#ff99aa" font-size="11" font-weight="700" text-anchor="middle">+5V 安定化電源 (BEC)</text>
+
+  <!-- 2. GND Wire (Silver/Slate) : FC(307, 227) -> routes top-mid -> XIAO Right GND(778, 187) -->
+  <path d="M 307 227 L 392 227 L 392 114 L 800 114 L 800 187 L 778 187" fill="none" stroke="#9aa7c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="472" y="102" width="88" height="22" rx="11" fill="#161d2f" stroke="#9aa7c7"/>
+  <text x="516" y="117" fill="#dce4f7" font-size="10.5" font-weight="700" text-anchor="middle">共通 GND</text>
+
+  <!-- 3. FC RX <- XIAO D6 (TX) (Lime Wire) : FC(307, 311) -> straight across at y=307 to XIAO Left D6(612, 307) -->
+  <path d="M 307 311 L 366 311 L 372 307 L 612 307" fill="none" stroke="#7cff3a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="386" y="294" width="198" height="26" rx="13" fill="#132612" stroke="#7cff3a" stroke-width="1.2"/>
+  <text x="485" y="311" fill="#7cff3a" font-size="11" font-weight="700" text-anchor="middle">FC [RX] ◀── XIAO [D6 / TX]</text>
+
+  <!-- 4. FC TX -> XIAO D7 (RX) (Cyan Wire) : Crosses right next to FC at x=342 (with clean jumper arc over green wire at y=311!) -->
+  <path d="M 307 271 L 342 271 L 342 303 A 8 8 0 0 1 342 319 L 342 368 L 832 368 L 832 307 L 778 307" fill="none" stroke="#00e5ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glowCyan)"/>
+  <rect x="386" y="355" width="204" height="26" rx="13" fill="#07222c" stroke="#00e5ff" stroke-width="1.2"/>
+  <text x="488" y="372" fill="#00e5ff" font-size="11" font-weight="700" text-anchor="middle">FC [TX] ──▶ XIAO [D7 / RX]</text>
+
+  <!-- Bottom Notice Strip -->
+  <rect x="24" y="434" width="892" height="46" rx="10" fill="rgba(255,59,92,0.12)" stroke="rgba(255,59,92,0.4)"/>
+  <text x="44" y="462" fill="#ffb3c0" font-size="12.5" font-weight="700">⚠ 注意：5V端子へ LiPo バッテリーを直結しないでください（必ずFCの5V BEC等を使用）。UARTは TX⇔RX のクロス配線です。</text>
+</svg>

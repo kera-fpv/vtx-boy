@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム（紹介・導入ガイド・Web書き込み）</title>
+  <meta name="description" content="技適取得済みの汎用マイコン（Seeed Studio XIAO ESP32S3 / M5Stack ATOM Lite）で構築する自作FPV映像伝送システム VTX-BOY。実測約53msの軽快なレスポンス、Betaflight/ArduPilot デジタルOSD、PC/Androidビューア・2眼VR・アナログゴーグル出力対応。ブラウザから直接ファームウェア書き込み可能。" />
+  <link rel="icon" type="image/png" href="./assets/images/icon_round.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Global Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="./assets/images/icon_round.png" alt="VTX-BOY" />
+        <span class="brand-text">VTX-BOY</span>
+        <span class="ver">v4.1</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#prologue">名前の由来</a></li>
+        <li><a href="#experience">特徴・体験</a></li>
+        <li><a href="#styles">構成を選ぶ</a></li>
+        <li><a href="#wiring">配線イラスト</a></li>
+        <li><a href="#viewer">DVR映像・操作</a></li>
+        <li><a href="#webflasher">Web書き込み</a></li>
+        <li><a href="#downloads">配布・DL</a></li>
+        <li><a href="#faq">安全・Q&amp;A</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#webflasher" class="btn btn-cyan btn-sm">ブラウザで書き込む</a>
+        <a href="#downloads" class="btn btn-outline btn-sm">v4.1 DL</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CHAPTER 01: HERO ==================== -->
+  <section class="hero" id="top">
+    <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata">
+      <source src="./assets/videos/dvr_acro_latency.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-vignette"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:18px;">
+          <div class="hero-eyebrow" style="margin-bottom:0;">
+            <span class="pulse"></span>
+            技適取得済み汎用マイコンでつくる自作 FPV システム
+          </div>
+          <span class="pill pill-cyan" style="padding:6px 13px; font-size:0.8rem; font-family:var(--font-sans);">屋内・短距離通信用</span>
+        </div>
+        <h1>
+          汎用マイコンが、<br />
+          <span class="grad">軽快なFPVシステム</span>に変わる。
+        </h1>
+        <p class="hero-lead">
+          <strong>VTX-BOY</strong> は、入手しやすい小型マイコン（<strong>Seeed Studio XIAO ESP32S3</strong> ／ <strong>M5Stack ATOM Lite</strong>）を使って、室内フライトやアクロ飛行も楽しめる低遅延FPV映像伝送・デジタルOSD・MP4録画を実現するファームウェア＆ビューアスイートです。
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#webflasher" class="btn btn-primary">⚡ Webブラウザから直接書き込む</a>
+          <a href="#downloads" class="btn btn-outline">📦 v4.1 フルパッケージをDL</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="k">実測レイテンシ目安</div>
+            <div class="v">~53 <span>ms</span></div>
+          </div>
+          <div class="stat-box">
+            <div class="k">選べる受信スタイル</div>
+            <div class="v">USB <span>&amp;</span> CVBS</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">FC デジタルOSD</div>
+            <div class="v">BF <span>/</span> Ardu</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="hero-video-frame">
+          <video autoplay muted loop playsinline preload="auto">
+            <source src="./assets/videos/dvr_acro_latency.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="hero-hw-strip">
+          <span>🎮 PC / Android 2眼VR / アナログゴーグル対応</span>
+          <span class="pill pill-lime">はんだ不要構成あり</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROLOGUE: NAME ORIGIN STORY ==================== -->
+  <section class="prologue-wrap" id="prologue">
+    <div class="container">
+      <div class="prologue-card">
+        <div class="prologue-icon-box">
+          <img src="./assets/images/icon_square.png" alt="VTX-BOY Icon" />
+          <span class="pill pill-purple">HQVGA CLASS</span>
+        </div>
+        <div class="prologue-body">
+          <div class="sec-kicker" style="margin-bottom:4px;">ORIGIN OF VTX-BOY</div>
+          <h2>なぜ「VTX-BOY」なのか？</h2>
+          <p>
+            <strong>VTX-BOY</strong> という名前は、カメラから取得・伝送している映像の解像度が <strong>HQVGA（ゲームボーイアドバンス相当の画面解像度）</strong> であることに由来しています。専用ビューアがどこか懐かしい携帯ゲーム機風のスタイルをまとっているのも、そんなルーツがあるからです。
+          </p>
+          <div class="prologue-quote">
+            「ちょっとレトロな低解像度だけど、そのぶんハード構成は極限までシンプルに！操縦に大事なレイテンシもしっかり気をつけたから許してね！」
+          </div>
+          <p style="margin-bottom:14px;">
+            高価で複雑な専用デジタルVTXと競うのではなく、<strong>「誰でも買える汎用マイコンだけで気軽に組めて、室内アクロまでちゃんと飛ばして遊べること」</strong>。そんな割り切りと遊び心から生まれたDIY FPVプロジェクトです。
+          </p>
+          <div class="prologue-tags">
+            <span class="pill pill-purple">🎮 解像度：HQVGA（GBA相当）</span>
+            <span class="pill pill-lime">🧩 ハード構成：汎用マイコンのみで簡素</span>
+            <span class="pill pill-cyan">⚡ 操縦レスポンス重視：実測 約53ms（理論値 20ms）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 02-03: STICKY SCROLLYTELLING ==================== -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">SCROLLYTELLING OVERVIEW</div>
+        <h2>VTX-BOY が広げる、4つの新しいFPV体験</h2>
+        <p>
+          特殊な専用基板を一から起こす必要はありません。手に入りやすいマイコンボードに専用ファームウェアを書き込むだけで、マイクロドローンやRCカーの楽しみ方が大きく広がります。
+        </p>
+      </div>
+
+      <div class="scrolly-grid">
+        <!-- Left Narrative Scroll Cards -->
+        <div class="story-cards">
+          <article class="story-card is-active" data-scene="0">
+            <div class="story-step-num">SCENE 01 // TINY &amp; ACCESSIBLE</div>
+            <h3>親指サイズの汎用マイコンが、そのまま機体カメラ＆送信機に</h3>
+            <p>
+              機体側に載せるのは、カメラ拡張基板付きの <strong>Seeed Studio XIAO ESP32S3 Sense</strong> だけ。日本国内の技適を取得済みの定番ボードなので、重たいデジタルVTXを載せにくい小型マイクロドローン（TinyWhoop等）や室内RCカーにも気軽に搭載できます。
+            </p>
+            <ul class="story-points">
+              <li>TinyWhoop搭載にぴったりな <strong>15°専用3Dプリントキャノピー（STL）</strong> を無料配布</li>
+              <li>付属の専用 U.FL アンテナを取り付けて 5V 電源を入れるだけで準備完了</li>
+            </ul>
+          </article>
+
+          <article class="story-card" data-scene="1">
+            <div class="story-step-num">SCENE 02 // TUNED FOR CONTROL</div>
+            <h3>実測 約53ms。室内アクロも楽しめるダイレクトな操縦フィール</h3>
+            <p>
+              一般的なWi-Fiカメラ工作でありがちな「映像の溜め込みによる大きな遅れやカクつき」を抑え、<strong>FPV操縦のレスポンスを最優先に専用チューニング</strong>した映像ストリーミング方式を採用しています。
+            </p>
+            <ul class="story-points">
+              <li>実測約 <strong>53ms 前後</strong> の安定したレスポンスで、狭い室内の切り返しやアクロ飛行にも対応</li>
+              <li>電波状況や好みに応じて画質プロファイル（<code>STD / HQ40 / HQ60</code>）やフレームレートを手元で切替可能</li>
+            </ul>
+          </article>
+
+          <article class="story-card" data-scene="2">
+            <div class="story-step-num">SCENE 03 // CLEAR DIGITAL OSD</div>
+            <h3>Betaflight / ArduPilot のデジタル OSD をくっきり重畳</h3>
+            <p>
+              フライトコントローラー（FC）の空き UART と繋ぐだけで、バッテリー電圧・飛行タイマー・電波状況・警告メッセージなどの <strong>MSP DisplayPort デジタルOSD</strong> を映像上にシャープに表示します。
+            </p>
+            <ul class="story-points">
+              <li><strong>Betaflight</strong> と <strong>ArduPilot</strong> の両方にネイティブ対応</li>
+              <li>FCを使わない場合（RCカーや単体カメラ確認など）は、<strong>5VとGNDの電源2本だけ</strong>でそのまま映ります</li>
+            </ul>
+          </article>
+
+          <article class="story-card" data-scene="3">
+            <div class="story-step-num">SCENE 04 // PLAY ANYWHERE</div>
+            <h3>PC・スマホ2眼VRから、手持ちのアナログFPVゴーグルまで</h3>
+            <p>
+              受信用の XIAO ESP32S3 を USB-C ケーブルで PC や Android スマホに繋げば、遊び心あふれる <strong>GBA風デジタルビューア</strong> で視聴＆MP4録画が可能。さらに <strong>M5Stack ATOM Lite</strong> を組み合わせれば、既存アナログゴーグルのモジュールベイにもそのまま差し込めます。
+            </p>
+            <ul class="story-points">
+              <li><strong>デジタルUSB-OTG運用</strong>：はんだ付け不要・鮮明な RGB565 表示・スマホ用VRゴーグル2眼モード搭載</li>
+              <li><strong>アナログゴーグル併用</strong>：FatShark / Skyzone 等の9ピンVRXベイへ NTSC 240p 映像を直接出力</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Right Sticky Visual Stage -->
+        <div class="sticky-stage">
+          <div class="stage-top-hud">
+            <span id="stageSceneLabel" style="color:var(--cyber-cyan)">SCENE 01 // COMPACT HARDWARE</span>
+            <div class="stage-dots">
+              <button class="stage-dot active" data-jump-scene="0" aria-label="Scene 1"></button>
+              <button class="stage-dot" data-jump-scene="1" aria-label="Scene 2"></button>
+              <button class="stage-dot" data-jump-scene="2" aria-label="Scene 3"></button>
+              <button class="stage-dot" data-jump-scene="3" aria-label="Scene 4"></button>
+            </div>
+          </div>
+
+          <div class="stage-panels">
+            <!-- Panel 0: Hardware Photo -->
+            <div class="stage-panel active">
+              <div class="stage-img-wrap">
+                <img src="./assets/images/photo_whoop_vtx.jpg" alt="TinyWhoopへのVTX-BOY搭載例とFPVゴーグル" />
+              </div>
+              <p style="margin:12px 0 0; font-size:0.82rem; color:var(--text-secondary);">
+                ▲ 付録の3Dプリントキャノピー（ライムグリーン）で TinyWhoop に XIAO ESP32S3 Sense を搭載した実機例
+              </p>
+            </div>
+
+            <!-- Panel 1: ~53ms Acro Flight Feel -->
+            <div class="stage-panel">
+              <div class="stage-img-wrap">
+                <video autoplay muted loop playsinline preload="metadata">
+                  <source src="./assets/videos/dvr_acro_60fps.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="latency-bars">
+                <div class="lat-row">
+                  <div class="lat-row-head">
+                    <span style="color:#ff8ea2">一般的なWi-Fiカメラ工作（溜め込みあり）</span>
+                    <span style="color:#ff8ea2">120〜200ms+</span>
+                  </div>
+                  <div class="lat-track"><div class="lat-fill-slow"></div></div>
+                </div>
+                <div class="lat-row">
+                  <div class="lat-row-head">
+                    <span style="color:var(--canopy-lime); font-weight:700;">VTX-BOY（FPV操縦向け低遅延チューニング）</span>
+                    <span style="color:var(--cyber-cyan); font-weight:700;">実測 約53ms</span>
+                  </div>
+                  <div class="lat-track"><div class="lat-fill-vtx"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Digital OSD Simulation -->
+            <div class="stage-panel">
+              <div class="osd-demo-screen">
+                <div class="osd-row">
+                  <span style="color:var(--cyber-cyan)">HQ40  CH13  RSSI:-38dBm</span>
+                  <span>BAT <strong style="color:var(--canopy-lime)">3.86V</strong></span>
+                </div>
+                <div style="text-align:center;">
+                  <div class="osd-crosshair">─  ┼  ─</div>
+                  <div style="font-size:0.78rem; color:var(--amber); margin-top:8px;">ACRO MODE // MSP DISPLAYPORT 30×16</div>
+                </div>
+                <div class="osd-row">
+                  <span>VTX-BOY</span>
+                  <span>FLY 01:48</span>
+                </div>
+              </div>
+              <p style="margin:12px 0 0; font-size:0.82rem; color:var(--text-secondary);">
+                ▲ アナログのにじみのないデジタルフォントで電圧・タイマー・警告表示をくっきり重畳（30列×16行標準グリッド）
+              </p>
+            </div>
+
+            <!-- Panel 3: Dual Output Photo & GBA UI -->
+            <div class="stage-panel">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div class="stage-img-wrap" style="aspect-ratio:4/3;">
+                  <img src="./assets/images/android_dvr_rec.png" alt="GBA風デジタルビューア" />
+                </div>
+                <div class="stage-img-wrap" style="aspect-ratio:4/3;">
+                  <img src="./assets/images/photo_vrx_module.jpg" alt="手のひらサイズのアナログゴーグル用VRXモジュール" />
+                </div>
+              </div>
+              <p style="margin:12px 0 0; font-size:0.82rem; color:var(--text-secondary);">
+                ▲ 左：USB-C接続だけで使えるPC/Androidビューア ／ 右：既存FPVゴーグルのベイに挿せる自作VRXモジュール
+              </p>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--text-muted); border-top:1px solid var(--border-dim); padding-top:12px;">
+            <span>スクロールまたは右上のインジケータで切替</span>
+            <a href="#styles" style="font-weight:700;">構成を選ぶ ▼</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 04: CHOOSE YOUR STYLE ==================== -->
+  <section class="section" id="styles">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">STEP 01 // CHOOSE YOUR SETUP</div>
+        <h2>あなたの環境に合わせて選べる、2つの運用スタイル</h2>
+        <p>
+          カードをクリックすると、必要な購入パーツ一覧と下の受信側配線イラストが自動的に切り替わります。まずは手軽な<strong>パターンA（デジタル専用・2台構成）</strong>から始めて、後からアナログモジュールへ拡張することも可能です。
+        </p>
+      </div>
+
+      <div class="style-cards">
+        <div class="style-card selected" data-style="digital">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="pill pill-lime">おすすめ・最小構成</span>
+            <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyber-cyan);">マイコン 2台</span>
+          </div>
+          <h3>パターン A：デジタル USB-OTG 専用構成</h3>
+          <p>
+            Windows PC または Android スマホ（スマホ用VRゴーグル対応）をモニターにする構成です。<strong>受信側のはんだ付け・ユニバーサル基板は一切不要！</strong> USB-C ケーブルで繋ぐだけですぐに鮮やかな映像とMP4録画を楽しめます。
+          </p>
+          <div class="style-meta">
+            <span class="pill pill-cyan">TX: XIAO S3 Sense</span>
+            <span class="pill pill-cyan">RX-RF: XIAO S3</span>
+            <span class="pill pill-purple">ATOM Lite 不要</span>
+          </div>
+        </div>
+
+        <div class="style-card" data-style="analog">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="pill pill-purple">既存ゴーグル活用</span>
+            <span style="font-family:var(--font-mono); font-size:0.8rem; color:var(--amber);">マイコン 3台</span>
+          </div>
+          <h3>パターン B：アナログゴーグル併用構成</h3>
+          <p>
+            受信側の XIAO ESP32S3 に <strong>M5Stack ATOM Lite</strong> を組み合わせ、FatShark / Skyzone 等のアナログFPVゴーグル（9ピンVRXモジュールベイまたはAV入力）へ映像を出力する構成です。ゴーグルから外せば USB-OTG デジタルビューアも両方使えます。
+          </p>
+          <div class="style-meta">
+            <span class="pill pill-cyan">TX: XIAO S3 Sense</span>
+            <span class="pill pill-cyan">RX-RF: XIAO S3</span>
+            <span class="pill pill-amber">RX-CVBS: ATOM Lite</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bom-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h3 style="margin:0; font-size:1.1rem;">🛒 必要な購入品リスト</h3>
+          <span class="pill pill-cyan" id="bomStyleBadge">表示中：パターンA（基板2台・受信側はんだ付け不要）</span>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>パーツ名</th>
+                <th style="text-align:center;">数量</th>
+                <th>用途・選び方のポイント</th>
+              </tr>
+            </thead>
+            <tbody id="bomTableBody">
+              <!-- Populated by app.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin:14px 0 0; font-size:0.84rem; color:var(--text-secondary);">
+          ※ <strong>付属 U.FL アンテナは通電前に必ず取り付けてください</strong>（未接続通電は無線回路破損・技適条件逸脱の原因になります）。なお、TX側の付属ヒートシンクは無風での長時間据え置きテスト時などには装着を推奨しますが、プロペラ風の当たるドローン搭載フライトではヒートシンク無しでも問題なく運用できています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 05: ILLUSTRATED WIRING & FC OSD ==================== -->
+  <section class="section section-alt" id="wiring">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">STEP 02 // ILLUSTRATED WIRING &amp; FC SETUP</div>
+        <h2>イラストで見る配線ガイド ＆ FC デジタルOSD設定</h2>
+        <p>
+          XIAO ESP32S3・M5Stack ATOM Lite・フライトコントローラーのピン位置を実物配置に沿ったイラストでまとめました。用途に合わせてタブを切り替えて確認してください。
+        </p>
+      </div>
+
+      <!-- Wiring Illustration Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-wiring-tab="tx-fc">機体側 ①：FC接続（OSDあり）</button>
+        <button class="tab-btn" data-wiring-tab="tx-solo">機体側 ②：FCなし（電源2本のみ）</button>
+        <button class="tab-btn" data-wiring-tab="rx-otg">受信側 A：デジタル USB-OTG（はんだ不要）</button>
+        <button class="tab-btn" data-wiring-tab="rx-cvbs">受信側 B：アナログ VRXモジュール組み立て</button>
+      </div>
+
+      <!-- Panel 1: TX <-> FC -->
+      <div class="wiring-panel active" id="wiring-panel-tx-fc">
+        <div class="wiring-svg-frame">
+          <img src="./assets/illustrations/wiring_tx_fc.svg" alt="機体側 XIAO ESP32S3 Sense と FC の配線イラスト" />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>XIAO ESP32S3 Sense ピン</th>
+                <th>FC（フライトコントローラー）側</th>
+                <th>役割・注意点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>D7</code> (<code>GPIO44</code> / RX)</strong></td>
+                <td>空き UART の <strong><code>TX</code></strong></td>
+                <td>FCからのOSDデータ受信（<strong>TX→RXのクロス配線</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong><code>D6</code> (<code>GPIO43</code> / TX)</strong></td>
+                <td>空き UART の <strong><code>RX</code></strong></td>
+                <td>FCへの応答・キャンバスサイズ通知（<strong>TX→RXのクロス配線</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong><code>5V</code></strong></td>
+                <td><strong><code>5V</code>（BEC安定化出力）</strong></td>
+                <td>電源供給（※<strong>1S/2S等のLiPoバッテリー直結は厳禁</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong><code>GND</code></strong></td>
+                <td><strong><code>GND</code></strong></td>
+                <td>共通グランド</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 2: TX Standalone -->
+      <div class="wiring-panel" id="wiring-panel-tx-solo">
+        <div class="wiring-svg-frame">
+          <img src="./assets/illustrations/wiring_tx_standalone.svg" alt="機体側 FCなし 5V電源2本のみの単体運用イラスト" />
+        </div>
+        <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+          RCカーへの搭載やベンチでの映像テストなど、FCのOSD表示が不要な場合は <strong>5V安定化電源（BECまたはモバイルバッテリー等）と GND の 2 本だけ</strong> を接続すればそのままカメラ映像が送信されます。
+        </p>
+      </div>
+
+      <!-- Panel 3: RX Digital USB-OTG -->
+      <div class="wiring-panel" id="wiring-panel-rx-otg">
+        <div class="wiring-svg-frame">
+          <img src="./assets/illustrations/wiring_rx_otg.svg" alt="受信側 デジタルUSB-OTG専用構成イラスト" />
+        </div>
+        <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+          <strong>パターンA（デジタル専用）では受信側のはんだ付け作業はゼロです。</strong> 付属の U.FL アンテナを取り付けた <code>RX-RF</code>（XIAO ESP32S3）を、データ転送対応の USB-C ケーブルで Windows PC または Android スマートフォンに差し込むだけで動作します。
+        </p>
+      </div>
+
+      <!-- Panel 4: RX Analog CVBS VRX -->
+      <div class="wiring-panel" id="wiring-panel-rx-cvbs">
+        <div class="wiring-svg-frame">
+          <img src="./assets/illustrations/wiring_rx_cvbs.svg" alt="受信側 XIAO ESP32S3 と M5Stack ATOM Lite と 9ピンベイの配線イラスト" />
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>XIAO ESP32S3 (<code>RX-RF</code>)</th>
+                <th>M5Stack ATOM Lite (<code>RX-CVBS</code>)</th>
+                <th>9ピン VRXベイ側</th>
+                <th>役割・製作上のポイント</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>D8</code> (<code>GPIO7</code>)</strong></td>
+                <td><strong><code>G23</code></strong></td>
+                <td>—</td>
+                <td>クロック線（<strong>必ず配線長 5cm 以内</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong><code>D10</code> (<code>GPIO9</code>)</strong></td>
+                <td><strong><code>G33</code></strong></td>
+                <td>—</td>
+                <td>映像・OSDデータ線（<strong>5cm 以内</strong>）</td>
+              </tr>
+              <tr>
+                <td><strong><code>D6</code> (<code>GPIO43</code>)</strong></td>
+                <td><strong><code>G19</code></strong></td>
+                <td>—</td>
+                <td>チップセレクト線（<code>D6</code>を使用）</td>
+              </tr>
+              <tr>
+                <td><strong><code>D7</code> (<code>GPIO44</code>)</strong></td>
+                <td><strong><code>G22</code></strong></td>
+                <td>—</td>
+                <td>受信準備完了（READY）信号線</td>
+              </tr>
+              <tr>
+                <td>—</td>
+                <td><strong><code>G25</code> → <code>75〜150Ω抵抗</code></strong></td>
+                <td><strong>下から4番 (<code>4: VIDEO IN</code>)</strong></td>
+                <td>NTSCアナログ映像出力（直列抵抗を1本挟む）</td>
+              </tr>
+              <tr>
+                <td><strong><code>5V</code> / <code>GND</code></strong></td>
+                <td><strong><code>5V</code> / <code>GND</code></strong></td>
+                <td><strong>一番下 (<code>1: +5V</code>) / 下から2番 (<code>2: GND</code>)</strong></td>
+                <td>共通電源（※<strong>9ピンベイは下から1〜9番。ゴーグル装着中のUSB接続は絶対禁止</strong>）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- FC OSD Setup & 3D Canopy Preview -->
+      <div class="fc-canopy-grid">
+        <div class="panel-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <h3 style="margin:0;">⚙️ FC デジタルOSD 設定手順</h3>
+            <div style="display:flex; gap:6px;">
+              <button class="tab-btn active" style="padding:6px 12px; font-size:0.78rem;" data-fc-tab="bf">Betaflight</button>
+              <button class="tab-btn" style="padding:6px 12px; font-size:0.78rem;" data-fc-tab="ardu">ArduPilot</button>
+            </div>
+          </div>
+
+          <div class="wiring-panel active" id="fc-panel-bf" style="padding:0; border:none; background:transparent;">
+            <ol style="margin:0; padding-left:20px; color:var(--text-secondary); font-size:0.88rem;">
+              <li><strong>Ports（ポート）タブ</strong>：TXを繋いだ UART の Peripherals（周辺機器）を <strong><code>VTX (MSP + Displayport)</code></strong> に選び、Save and Reboot。</li>
+              <li><strong>CLI タブ</strong>：下のコマンドをコピー＆実行して保存します。</li>
+              <li><strong>OSD タブ</strong>：表示項目を <strong><code>30列 × 16行</code></strong> の標準SDグリッド範囲内に配置して Save。</li>
+            </ol>
+            <div class="code-block">
+              <button class="copy-btn" data-copy="set osd_displayport_device = MSP&#10;save">コピー</button>
+              <code>set osd_displayport_device = MSP<br />save</code>
+            </div>
+          </div>
+
+          <div class="wiring-panel" id="fc-panel-ardu" style="padding:0; border:none; background:transparent;">
+            <p style="margin:0 0 10px; font-size:0.86rem; color:var(--text-secondary);">
+              Mission Planner 等の Full Parameter List から以下を設定して再起動します（接続先シリアル番号を <code>n</code> とした場合）：
+            </p>
+            <div class="code-block">
+              <button class="copy-btn" data-copy="OSD_TYPE = 5&#10;SERIAL2_PROTOCOL = 42&#10;SERIAL2_BAUD = 115&#10;SERIAL2_OPTIONS = 0&#10;OSD1_TXT_RES = 0&#10;MSP_OPTIONS = 4&#10;OSD1_ENABLE = 1">コピー</button>
+              <code>OSD_TYPE = 5          # MSP DisplayPort有効化<br />SERIALn_PROTOCOL = 42 # DisplayPort<br />SERIALn_BAUD = 115    # 115200bps<br />SERIALn_OPTIONS = 0<br />OSDx_TXT_RES = 0      # 30x16 標準SD固定<br />MSP_OPTIONS = 4       # Betaflight互換シンボル<br />OSD1_ENABLE = 1</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D STL Canopy Interactive Box -->
+        <div class="panel-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">🛸 TinyWhoop用 15°キャノピー</h3>
+            <span class="pill pill-lime">付録 STL</span>
+          </div>
+          <div class="stl-canvas-wrap">
+            <canvas id="canopyStlCanvas"></canvas>
+            <div class="stl-badge" id="stlStatusBadge">3Dモデル読込中...</div>
+          </div>
+          <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">
+            室内〜近距離フライトで姿勢が掴みやすい<strong>カメラ角 15°</strong>設計（カメラ上下反転はTXファームウェア側で対応済み）。
+          </p>
+          <a href="./downloads/XIAO-ESP32S3-Sense_canopy15deg.stl" download class="btn btn-outline btn-sm" style="width:100%;">
+            ⬇ XIAO-ESP32S3-Sense_canopy15deg.stl をDL (1.98 MB)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 06: DIRECT DVR SHOWCASE & VIEWER MANUAL ==================== -->
+  <section class="section" id="viewer">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">STEP 03 // DVR FOOTAGE &amp; VIEWER GUIDE</div>
+        <h2>実機 DVR フライト映像 ＆ ビューア操作ガイド</h2>
+        <p>
+          実際の室内フライトや Android 2眼VR表示を録画した DVR 映像サンプルです。右側のリストから見たいモードの映像へ切り替えられます。
+        </p>
+      </div>
+
+      <div class="viewer-showcase-grid">
+        <!-- Direct Video Player (No extra fake console frame) -->
+        <div class="dvr-direct-stage">
+          <div class="dvr-direct-video-wrap">
+            <video id="dvrDirectVideo" src="./assets/videos/dvr_acro_latency.mp4" autoplay muted loop playsinline controls></video>
+          </div>
+          <div class="dvr-direct-caption">
+            <div>
+              <strong id="dvrDirectTitle">① 室内アクロフライト（レスポンス参考）</strong>
+              <div id="dvrDirectDesc" style="font-size:0.8rem; color:var(--text-muted);">実測約53msでの室内切り返し・アクロ飛行のDVR録画例</div>
+            </div>
+            <span class="pill pill-cyan">実機DVRキャプチャ</span>
+          </div>
+        </div>
+
+        <!-- Lightweight DVR Playlist -->
+        <div class="dvr-playlist">
+          <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyber-cyan); margin-bottom:2px;">
+            SELECT DVR SAMPLE（クリックで映像切替）
+          </div>
+          <button class="dvr-btn active" type="button" data-video="./assets/videos/dvr_acro_latency.mp4">
+            <strong>① 室内アクロフライト（レスポンス参考）</strong>
+            <span>実測約53msでの室内切り返し・アクロ飛行のDVR録画例</span>
+          </button>
+          <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_acro_60fps.mp4">
+            <strong>② 室内アクロフライト（滑らか60fpsモード参考）</strong>
+            <span>高フレームレート設定での滑らかな室内フライト例</span>
+          </button>
+          <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_android_2eye.mp4">
+            <strong>③ Android版 2眼VRゴーグルモード表示例</strong>
+            <span>スマホVRゴーグル装着用の左右2眼表示（倍率・IPD調整対応）</span>
+          </button>
+          <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_frameless.mp4">
+            <strong>④ フレームレス DVR（映像のみ保存モード）</strong>
+            <span>DVR:VID ONLY 選択時のすっきりした映像単体MP4録画例</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Operation Manuals Tabs -->
+      <div class="tab-bar">
+        <button class="tab-btn active" data-manual-tab="pc">💻 PC版ビューア操作ガイド</button>
+        <button class="tab-btn" data-manual-tab="android">📱 Android版ビューア操作ガイド</button>
+        <button class="tab-btn" data-manual-tab="2eye">🥽 Android 2眼VRモード (2EYE)</button>
+        <button class="tab-btn" data-manual-tab="g39">📺 アナログ単体 G39ボタンメニュー</button>
+      </div>
+
+      <div class="wiring-panel active" id="manual-panel-pc">
+        <div class="wiring-svg-frame" style="background:#f3f6fc;">
+          <img src="./assets/images/pc_viewer_manual.png" alt="PC版ビューア 操作ガイド図解" />
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+          マウスクリックのほか、キーボードショートカット（<code>F</code>:フルスクリーン / <code>H</code>:HUD / <code>P</code>:画質 <code>STD→HQ40→HQ60</code> / <code>[</code> <code>]</code>:CH1〜13変更 / <code>C</code>:40⇔30FPS / <code>T</code>:WIFI⇔TEST / <code>R</code>:MP4録画 / <code>M</code>:録画範囲切替）に対応。録画ファイルは <code>recordings\</code> フォルダへ保存されます。
+        </p>
+      </div>
+
+      <div class="wiring-panel" id="manual-panel-android">
+        <div class="wiring-svg-frame" style="background:#f3f6fc;">
+          <img src="./assets/images/android_viewer_manual.png" alt="Android版ビューア 操作ガイド図解" />
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+          Android スマホに USB-C OTG ケーブルで <code>RX-RF</code> を挿して USB アクセスを許可するだけで自動接続。録画した MP4 ファイルは端末の <code>Movies/VTX-BOY/</code> に保存され、ギャラリーアプリからすぐ再生・共有できます。
+        </p>
+      </div>
+
+      <div class="wiring-panel" id="manual-panel-2eye">
+        <div class="wiring-svg-frame" style="background:#f3f6fc;">
+          <img src="./assets/images/android_2eye_guide.png" alt="Android 2眼VRモード調整ガイド" />
+        </div>
+        <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+          Android版の <strong>Aボタン（<code>2EYE</code>）</strong> で2眼VR表示へ切替。2本指ピンチまたは <code>[-][+]</code> で表示サイズ（35%〜100%）、<code>[&gt;&lt;][&lt;&gt;]</code> で左右の瞳孔間距離（IPD）を調整でき、設定値は端末に自動保存されます。中央の映像エリアをタップすると通常1眼画面へ戻ります。
+        </p>
+      </div>
+
+      <div class="wiring-panel" id="manual-panel-g39">
+        <div style="display:grid; grid-template-columns:260px 1fr; gap:20px; align-items:center;">
+          <img src="./assets/images/screen_analog_standby.png" alt="アナログモジュール待機画面" style="border-radius:10px; border:1px solid var(--border-dim); width:100%;" />
+          <div>
+            <h4 style="margin:0 0 8px; color:#fff;">M5Stack ATOM Lite 本体中央ボタン（G39）の操作方法</h4>
+            <p style="font-size:0.88rem; margin-bottom:10px;">
+              アナログゴーグル単体で運用する場合、<strong>基本は初期値のままがベストな状態</strong>になるよう最適化されていますが、必要に応じて PC 不要で ATOM Lite 本体のボタンから設定を変更することも可能です。<br />
+              なお、<strong>変更した設定は保存されず、電源 OFF（再起動）で自動的に初期値へリセットされる仕様</strong>のため、設定を試して万一映らなくなっても電源を入れ直せば元に戻るので安心です。
+            </p>
+            <p style="font-size:0.86rem; margin-bottom:10px;">
+              ・<strong>メニューを開く／決定する</strong>：G39ボタンを <strong>長押し（約0.65秒以上）</strong><br />
+              ・<strong>カーソル移動</strong>：G39ボタンを <strong>単押し</strong>
+            </p>
+            <p style="margin:0; font-size:0.84rem; color:var(--text-muted);">
+              切替可能項目：カメラFPS（40/30FPS）／ Wi-Fiチャネル（CH1〜13、既定13ch）／ 受信モード（WIFI_RX / LOCAL_TEST）／ 出力優先モード（AUTO / CVBS / USB_OTG）／ 性能HUD ON/OFF ／ 初期値リセット
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 07: WEBSERIAL FIRMWARE FLASHER ==================== -->
+  <section class="section section-alt" id="webflasher">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">STEP 04 // BROWSER WEBSERIAL FLASHER</div>
+        <h2>ブラウザから直接ファームウェア書き込み（WebSerial）</h2>
+        <p>
+          PlatformIO や Python、専用ソフトのインストールは不要です。PC版の <strong>Google Chrome / Microsoft Edge</strong> から、USB-C で繋いだ各基板へワンクリックで最新ファームウェア（v4.1）を書き込めます。
+        </p>
+      </div>
+
+      <div class="flasher-card" id="webserialApp">
+        <div class="ws-banner ok" id="wsSupportBanner">
+          WebSerial 対応状況を確認中...
+        </div>
+
+        <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--cyber-cyan); margin-bottom:10px;">
+          1. 書き込むファームウェア（基板の役割）を選択
+        </div>
+
+        <div class="ws-roles">
+          <label class="ws-role-label">
+            <input type="radio" name="wsRole" value="tx" checked />
+            <span class="ws-role-title">TX（機体カメラ送信側）</span>
+            <span class="ws-role-sub">Seeed XIAO ESP32S3 Sense<br /><span class="pill pill-lime" style="margin-top:6px;">構成 A / B 共通</span></span>
+          </label>
+
+          <label class="ws-role-label">
+            <input type="radio" name="wsRole" value="rx_rf" />
+            <span class="ws-role-title">RX-RF（地上受信・USB側）</span>
+            <span class="ws-role-sub">Seeed XIAO ESP32S3<br /><span class="pill pill-lime" style="margin-top:6px;">構成 A / B 共通</span></span>
+          </label>
+
+          <label class="ws-role-label">
+            <input type="radio" name="wsRole" value="rx_cvbs" />
+            <span class="ws-role-title">RX-CVBS（アナログ出力側）</span>
+            <span class="ws-role-sub">M5Stack ATOM Lite<br /><span class="pill pill-purple" style="margin-top:6px;">構成 B（アナログ）のみ</span></span>
+          </label>
+        </div>
+
+        <div class="ws-hint-box" id="wsBoardHint">
+          基板を 1 枚だけ USB-C データ転送ケーブルで PC に接続してください。
+        </div>
+
+        <div class="ws-action-row">
+          <button class="btn btn-cyan" id="wsFlashBtn" type="button">
+            ⚡ COMポートを選択して書き込む (Flash v4.1)
+          </button>
+          <button class="btn btn-outline" id="wsCancelBtn" type="button" hidden>
+            中断する
+          </button>
+          <span style="font-size:0.82rem; color:var(--text-secondary);">
+            ※ 誤って別の種類のマイコンを選んだ場合は、消去前に自動検知して安全に停止します。
+          </span>
+        </div>
+
+        <div class="ws-progress-wrap">
+          <div class="ws-progress-top">
+            <span id="wsProgressStage">待機中（基板をUSB接続してボタンを押してください）</span>
+            <span id="wsProgressPct">0%</span>
+          </div>
+          <div class="ws-track">
+            <div class="ws-fill" id="wsProgressFill"></div>
+          </div>
+        </div>
+
+        <pre class="ws-log" id="wsLogOutput">[VTX-BOY WebSerial Flasher v4.1 Ready]
+・パターンA（デジタル専用）は「TX」と「RX-RF」の 2 枚に書き込めば完了です。
+・パターンB（アナログ併用）は「TX」「RX-RF」「RX-CVBS」の 3 枚すべてに順番に書き込んでください。
+</pre>
+
+        <details class="faq-item" style="margin-top:16px; background:rgba(7,10,20,0.65);">
+          <summary style="font-size:0.86rem;">💡 ポートが表示されない・同期に失敗するときのコツ（BOOTボタン手順）</summary>
+          <div class="faq-ans">
+            ・<strong>USBケーブルの確認</strong>：充電専用ケーブルでは認識されません。必ずデータ通信対応の USB-C ケーブルをご使用ください。<br />
+            ・<strong>XIAO ESP32S3 の手動ブートローダ起動</strong>：自動同期に失敗する場合は、XIAO の USB-C 横にある極小の <strong>「B (BOOT)」ボタンを押したまま「R (RESET)」ボタンを1回カチッと押し、その後「B」から指を離して</strong> からもう一度書き込みボタンを押してください。<br />
+            ・<strong>M5Stack ATOM Lite が見えない場合</strong>：Windows Update 等から USBシリアルドライバ（FTDI / CP210x / CH9102）を導入してください。<br />
+            ・<strong>重要</strong>：アナログVRXモジュールとして組んだ基板へ書き込む際は、<strong>必ずゴーグルから取り外した状態</strong>で PC に USB 接続してください。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 08: DOWNLOAD CENTER ==================== -->
+  <section class="section" id="downloads">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">STEP 05 // DOWNLOADS</div>
+        <h2>ビューアアプリ ＆ 配布パッケージ ダウンロード</h2>
+        <p>
+          PC版ビューア・Android版アプリ（APK）・Windows用スタンドアロン書込ツール（<code>vtx_boy_flasher.exe</code>）をまとめた配布パッケージと個別ファイルです。
+        </p>
+      </div>
+
+      <div class="dl-grid">
+        <!-- Full ZIP Bundle -->
+        <div class="dl-card featured">
+          <div>
+            <span class="pill pill-purple">Windows PC / 一括セット</span>
+            <h3>VTX-BOY v4.1 フル配布パッケージ</h3>
+            <p>
+              Windows用デジタルビューア（<code>vtx_boy_viewer.exe</code> + <code>SDL3.dll</code>）、オフラインでも使えるWindows用フラッシャー（<code>vtx_boy_flasher.exe</code>）、Android版APK、ご利用ガイド（README）をすべて同梱しています。
+            </p>
+          </div>
+          <div>
+            <div class="hash-line" style="margin-bottom:12px;">
+              SHA-256: f41338ef726c9d1e6080d6f4051bcb72ea83242e612c2be2798e232cd1892141
+            </div>
+            <a href="./downloads/vtx-boy-dist-v4.1.zip" download class="btn btn-primary" style="width:100%;">
+              ⬇ vtx-boy-dist-v4.1.zip (6.43 MB)
+            </a>
+          </div>
+        </div>
+
+        <!-- Android APK -->
+        <div class="dl-card">
+          <div>
+            <span class="pill pill-cyan">Android 9 以上対応</span>
+            <h3>Android 版 USB-OTG ビューア (v4.1)</h3>
+            <p>
+              スマホ単体での低遅延ビューア表示・MP4録画（ギャラリー自動登録）・スマホ用VRゴーグル向け <strong>2眼表示モード（<code>2EYE</code>）</strong> を搭載した署名済み APK です。スマホから直接ダウンロードしてインストールできます。
+            </p>
+          </div>
+          <div>
+            <div class="hash-line" style="margin-bottom:12px;">
+              SHA-256: 045376865edbd9836f22b351d81b9a8a9c855956a9622cf78b7d29749eb9cc99
+            </div>
+            <a href="./downloads/VTX-BOY-Viewer-v4.1.apk" download class="btn btn-cyan" style="width:100%;">
+              ⬇ VTX-BOY-Viewer-v4.1.apk (4.96 MB)
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Canopy STL -->
+        <div class="dl-card">
+          <div>
+            <span class="pill pill-lime">3Dプリント用データ</span>
+            <h3>TinyWhoop用 15° マウントキャノピー</h3>
+            <p>
+              Seeed Studio XIAO ESP32S3 Sense のカメラ基板をマイクロドローンフレームへスマートに固定できる 15° 傾斜キャノピーの STL メッシュデータです。TPU 等での印刷がおすすめです。
+            </p>
+          </div>
+          <div>
+            <div class="hash-line" style="margin-bottom:12px;">
+              SHA-256: edbed5da0e0ba5d7e2de02578d80eb72bb590f54afe7877141e85bbdca15817c
+            </div>
+            <a href="./downloads/XIAO-ESP32S3-Sense_canopy15deg.stl" download class="btn btn-outline" style="width:100%;">
+              ⬇ canopy15deg.stl (1.89 MB)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Install Notes -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; margin-top:22px;">
+        <div class="panel-box" style="padding:18px 20px;">
+          <h4 style="margin:0 0 6px; font-size:0.95rem;">🪟 Windows 版起動時のワンポイント</h4>
+          <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">
+            ・初回起動時に「Windows によって PC が保護されました (SmartScreen)」と出た場合は、<strong>「詳細情報」→「実行」</strong>をクリックしてください。<br />
+            ・<code>vtx_boy_viewer.exe</code> は必ず同じフォルダに <code>SDL3.dll</code> を入れたまま起動してください。
+          </p>
+        </div>
+        <div class="panel-box" style="padding:18px 20px;">
+          <h4 style="margin:0 0 6px; font-size:0.95rem;">🤖 Android 版 APK インストールの手順</h4>
+          <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">
+            ・ダウンロードした <code>.apk</code> をタップし、案内が出たら<strong>「この提供元のアプリを許可」</strong>を ON にしてインストールします（Playプロテクト確認が出た場合は「詳細」→「インストールする」を選択）。<br />
+            ・OPPO / Xiaomi 等の端末では、スマホ設定の<strong>「OTG接続」を手動で ON</strong> にしてから <code>RX-RF</code> を挿してください。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 09: SAFETY & TROUBLESHOOTING ==================== -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">SAFETY &amp; TROUBLESHOOTING</div>
+        <h2>安全に楽しむための注意事項 ＆ トラブルシューティング</h2>
+        <p>
+          機器の破損を防ぎ、安定した映像リンクでフライトするための重要なポイントと、困ったときの解決ガイドです。
+        </p>
+      </div>
+
+      <div class="safety-grid">
+        <div class="safety-card">
+          <h4>📡 【必須】付属 U.FL アンテナの装着（ヒートシンクは推奨）</h4>
+          <p>
+            XIAO ESP32S3 / Sense は<strong>必ず付属の専用 U.FL アンテナを取り付けてから通電</strong>してください（未接続通電は無線回路の破損や技適条件逸脱の原因になります）。なお、付属ヒートシンクは無風での長時間テスト時などには装着を推奨しますが、飛行風が当たるドローン搭載フライトではヒートシンク無しでも運用可能です。
+          </p>
+        </div>
+
+        <div class="safety-card">
+          <h4>🔋 【厳禁】5V端子への LiPo バッテリー直結禁止</h4>
+          <p>
+            XIAO ESP32S3 Sense の <code>5V</code> 端子には、必ず FC の 5V BEC や降圧レギュレータなどの <strong>5V安定化電源</strong> を入力してください。1S LiPo 直結は電圧降下によるリセットの原因となり、2S以上（7.4V〜）を直結すると即座に破損します。
+          </p>
+        </div>
+
+        <div class="safety-card">
+          <h4>🔌 【厳禁】ゴーグル装着状態での USB 同時接続禁止</h4>
+          <p>
+            アナログVRXモジュールを FPV ゴーグルのベイに挿したまま、基板の USB-C ポートを PC やスマホへ絶対に繋がないでください。ゴーグル側 5V と USB 側 5V が衝突し、ゴーグル本体や PC/スマホのポートが破損する恐れがあります。
+          </p>
+        </div>
+
+        <div class="safety-card advice">
+          <h4>🏠 【推奨】ELRS 送信出力 25mW 設定 ＆ 同室内でのフライト</h4>
+          <p>
+            同じ 2.4GHz 帯を使用する ELRS プロポを高出力で近づけると映像がコマ落ちしやすくなります。ELRS 送信出力は <strong><code>25mW</code></strong> に下げ、壁越しの減衰を避けて<strong>同じ部屋の中</strong>で飛行することを推奨します。
+          </p>
+        </div>
+      </div>
+
+      <!-- Filterable Troubleshooting FAQ -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+        <h3 style="margin:0; font-size:1.2rem;">🔧 症状別トラブルシューティング</h3>
+        <div class="tab-bar" style="margin:0;">
+          <button class="tab-btn active" style="padding:7px 13px; font-size:0.8rem;" data-faq-filter="all">すべて (9)</button>
+          <button class="tab-btn" style="padding:7px 13px; font-size:0.8rem;" data-faq-filter="flash">書き込み・PC</button>
+          <button class="tab-btn" style="padding:7px 13px; font-size:0.8rem;" data-faq-filter="android">Android・USB</button>
+          <button class="tab-btn" style="padding:7px 13px; font-size:0.8rem;" data-faq-filter="video">映像・アナログ・OSD</button>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" data-cat="flash">
+          <summary>COMポートが出てこない ／ ファームウェア書き込みに失敗する</summary>
+          <div class="faq-ans">
+            ・充電専用ケーブルではなく、<strong>データ通信対応の USB-C ケーブル</strong>に変更してください。<br />
+            ・M5Stack ATOM Lite が認識されない場合は、CP210x / CH9102 / FTDI ドライバを確認してください。<br />
+            ・XIAO ESP32S3 で同期に失敗する場合は、基板の<strong>「B (BOOT)」ボタンを押しながら「R (RESET)」を1回短押し</strong>し、指を離してから再度書き込みを実行してください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="flash">
+          <summary>書き込み時に「接続先は ESP32 / ESP32-S3 です」と表示されて止まる</summary>
+          <div class="faq-ans">
+            選択した役割と、実際にUSB接続されているマイコンの種類が逆になっています（誤書込防止機能が働いています）。<code>TX</code> と <code>RX-RF</code> は <strong>XIAO ESP32S3</strong>、<code>RX-CVBS</code> は <strong>M5Stack ATOM Lite</strong> を選んで再実行してください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="flash">
+          <summary>Windows でツールを起動すると SmartScreen 警告や SDL3.dll エラーが出る</summary>
+          <div class="faq-ans">
+            ・SmartScreen 警告が出た場合は<strong>「詳細情報」→「実行」</strong>をクリックすると起動できます（ブラウザ上の WebSerial フラッシャーを使えば <code>.exe</code> 実行自体も不要です）。<br />
+            ・<code>vtx_boy_viewer.exe</code> の起動エラーは、同じフォルダ内に <code>SDL3.dll</code> が無いときに発生します。ZIPをすべて解凍し、同じフォルダに置いたまま起動してください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="android">
+          <summary>Android スマホに RX-RF を挿しても「接続してください」から進まない</summary>
+          <div class="faq-ans">
+            ・OPPO / Xiaomi / Realme 等の一部端末では、スマホ本体の設定画面から<strong>「OTG接続」を手動で ON</strong> にする必要があります。<br />
+            ・給電不足や接触不良を防ぐため、短い高品質な USB-C OTG ケーブルを使用するか、給電対応 USB-C ハブをご使用ください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="video">
+          <summary>ビューアは認識しているが、映像が待機画面・黒画面のまま映らない</summary>
+          <div class="faq-ans">
+            ・送信側（<code>TX</code>）と受信側（<code>RX-RF</code>）の <strong>Wi-Fi チャネル（初期値 <code>CH13</code>）</strong> が一致しているか確認してください。<br />
+            ・<code>TX</code> 側に 5V 安定化電源が正しく供給されているか（LiPo直結で電圧不足になっていないか）、付属 U.FL アンテナがしっかり奥まで挿さっているか確認してください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="video">
+          <summary>アナログゴーグルに何も映らない、またはカラーバー画面のまま変わらない</summary>
+          <div class="faq-ans">
+            ・<strong>何も映らない場合</strong>：まず ATOM Lite 単体でカラーバーが出るか確認し、<code>G25 → 75〜150Ω抵抗 → ベイ4番(VIDEO)</code> および <code>GND</code>、ゴーグル側のピン配列向きをテスターで再確認してください。<br />
+            ・<strong>カラーバーは出るが映像にならない場合</strong>：<code>RX-RF</code> ⇔ <code>ATOM Lite</code> 間の配線4本（<code>D8-G23</code>, <code>D10-G33</code>, <code>D6-G19</code>, <code>D7-G22</code>）に誤配線がないか確認し、<strong>必ず 5cm 以内の短い配線</strong>で繋ぎ直してください。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="video">
+          <summary>フライトコントローラー（FC）の OSD 文字が表示されない</summary>
+          <div class="faq-ans">
+            ・UART がクロス配線（<code>XIAO D7(RX) ⇔ FC TX</code>、<code>XIAO D6(TX) ⇔ FC RX</code>）になっているか確認してください。<br />
+            ・<strong>Betaflight</strong>：Ports タブで <code>VTX (MSP + Displayport)</code> を選び、CLI で <code>set osd_displayport_device = MSP</code> → <code>save</code> を実行しているか確認。<br />
+            ・<strong>ArduPilot</strong>：<code>OSD_TYPE = 5</code>、<code>SERIALn_PROTOCOL = 42</code>、<code>SERIALn_BAUD = 115</code>、<code>MSP_OPTIONS = 4</code>、<code>OSDx_TXT_RES = 0</code> を確認。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="video">
+          <summary>プロポ（ELRS）を近づけるとコマ落ちしたり画質が荒れたりする</summary>
+          <div class="faq-ans">
+            同じ 2.4GHz 帯を使う ELRS の高出力電波による干渉です。ELRS プロポ側の送信出力（TX Power）を <strong><code>25mW</code></strong> に下げ、同じ部屋の中で飛行してください。また、ビューアの B ボタンで目標レートを <code>30FPS</code> に切り替えるとより粘り強く安定します。
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="video">
+          <summary>TinyWhoop に載せたらカメラ映像の上下が逆さまになった</summary>
+          <div class="faq-ans">
+            本ファームウェアは付録の 15° キャノピー搭載向きに合わせて標準調整されています。独自マウントを使う場合はカメラモジュールの差し込み向き・取り回しに合わせてマウント角度を調整してください。
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:10px; color:#fff; font-family:var(--font-display); font-weight:800;">
+        <img src="./assets/images/icon_round.png" alt="VTX-BOY" style="width:28px; height:28px; border-radius:7px;" />
+        VTX-BOY FIRMWARE &amp; VIEWER SUITE v4.1
+      </div>
+      <p style="margin:0 0 10px;">
+        各地域の電波法規を遵守し、必ず技適条件を満たす付属専用アンテナを接続して安全にフライトをお楽しみください。
+      </p>
+      <p style="margin:0; font-family:var(--font-mono); font-size:0.8rem; color:var(--text-secondary);">
+        &copy; keraFPV 2026
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">コピーしました</div>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/webserial-flasher.js"></script>
+</body>
+</html>
