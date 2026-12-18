@@ -331,11 +331,18 @@ h4 {
   font-weight: 900;
   line-height: 1.22;
   letter-spacing: -0.02em;
+  text-wrap: normal;
 }
 .hero h1 .grad {
-  background: linear-gradient(90deg, #ffffff 0%, var(--cyber-cyan) 55%, var(--canopy-lime) 100%);
+  display: inline;
+  white-space: nowrap;
+  color: var(--cyber-cyan);
+  background-image: linear-gradient(90deg, #ffffff 0%, var(--cyber-cyan) 55%, var(--canopy-lime) 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .hero-lead {
