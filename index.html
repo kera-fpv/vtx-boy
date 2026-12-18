@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/style.css?v=4.1.4c" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -603,15 +603,14 @@
           </div>
         </div>
 
-        <!-- 3D STL Canopy Interactive Box -->
+        <!-- Canopy Preview Image Box -->
         <div class="panel-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <h3 style="margin:0;">🛸 TinyWhoop用 15°キャノピー</h3>
             <span class="pill pill-lime">付録 STL</span>
           </div>
-          <div class="stl-canvas-wrap">
-            <canvas id="canopyStlCanvas"></canvas>
-            <div class="stl-badge" id="stlStatusBadge">3Dモデル読込中...</div>
+          <div class="canopy-img-wrap">
+            <img src="./assets/images/canopy_15deg_preview.jpg" alt="TinyWhoop用 15°マウントキャノピー 3Dモデル" />
           </div>
           <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">
             室内〜近距離フライトで姿勢が掴みやすい<strong>カメラ角 15°</strong>設計（カメラ上下反転はTXファームウェア側で対応済み）。
@@ -1059,7 +1058,7 @@
 
   <div class="toast" id="toast">コピーしました</div>
 
-  <script src="./js/app.js"></script>
-  <script src="./js/webserial-flasher.js"></script>
+  <script src="./js/app.js?v=4.1.4c"></script>
+  <script src="./js/webserial-flasher.js?v=4.1.4c"></script>
 </body>
 </html>

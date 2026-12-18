@@ -949,36 +949,21 @@ td strong {
   color: #050a14;
 }
 
-.stl-canvas-wrap {
+.canopy-img-wrap {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 38%, #1d2a4a, #070a14);
+  background: #23262e;
   border: 1px solid rgba(124, 255, 58, 0.35);
-  height: 240px;
+  height: 230px;
   margin: 12px 0;
-  cursor: grab;
-  touch-action: pan-y;
 }
-.stl-canvas-wrap:active {
-  cursor: grabbing;
-}
-.stl-canvas-wrap canvas {
+.canopy-img-wrap img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
-}
-.stl-badge {
-  position: absolute;
-  bottom: 8px;
-  left: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--canopy-lime);
-  background: rgba(5, 8, 16, 0.78);
-  padding: 3px 8px;
-  border-radius: 6px;
-  pointer-events: none;
 }
 
 /* ==================== CHAPTER 06: DIRECT DVR VIDEO PLAYER & PLAYLIST ==================== */
@@ -1359,9 +1344,9 @@ details.faq-item[open] summary::after {
     grid-template-columns: 1fr;
   }
 
-  /* Fix Mobile Issue #1: Show each Scene's media inline right inside its own card! */
+  /* Fix Mobile Issue #1: Strictly hide bundled right-side stage on mobile so SCENE 04 never duplicates! */
   .sticky-stage {
-    display: none;
+    display: none !important;
   }
   .story-cards {
     gap: 20px;
@@ -1375,7 +1360,7 @@ details.faq-item[open] summary::after {
     border-color: rgba(138, 156, 255, 0.26);
   }
   .story-inline-media {
-    display: block;
+    display: block !important;
   }
 }
 
