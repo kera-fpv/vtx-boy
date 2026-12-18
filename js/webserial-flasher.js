@@ -40,7 +40,7 @@
   const S3_RTC_WDT_WKEY     = 0x50d83aa1;
 
   const FALLBACK_MANIFEST = {
-    version: "4.1",
+    version: "4.1.4",
     targets: {
       tx: {
         id: "tx",
@@ -695,13 +695,16 @@
 
     let manifest = FALLBACK_MANIFEST;
     const isFileProto = window.location.protocol === "file:";
-    const hasWebSerial = "serial" in navigator;
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
+    const hasWebSerial = "serial" in navigator && !isMobileDevice;
 
     if (!hasWebSerial) {
       supportBanner.className = "ws-banner warn";
-      supportBanner.innerHTML =
-        "⚠ お使いのブラウザは WebSerial API に非対応です。<strong>PC版の Google Chrome または Microsoft Edge</strong> で開くか、下の配布パッケージ内の <code>vtx_boy_flasher.exe</code> をご利用ください。";
+      supportBanner.innerHTML = isMobileDevice
+        ? "📱 スマートフォン／タブレットのブラウザからはマイコンへのUSB直接書き込みはできません。<br>ファームウェアの書き込みは <strong>PC版の Google Chrome / Microsoft Edge</strong> からアクセスして行うか、下のダウンロード欄から <strong>Android版ビューア（APK）／PC用フルパッケージ</strong> を入手してください。"
+        : "⚠ お使いのブラウザは WebSerial API に非対応です。<strong>PC版の Google Chrome または Microsoft Edge</strong> で開くか、下の配布パッケージ内の <code>vtx_boy_flasher.exe</code> をご利用ください。";
       btnFlash.disabled = true;
+      root.classList.add("is-unsupported-mobile");
     } else if (isFileProto) {
       supportBanner.className = "ws-banner warn";
       supportBanner.innerHTML =

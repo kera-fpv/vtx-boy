@@ -40,6 +40,8 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   line-height: 1.75;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -52,7 +54,6 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle scanline texture */
 body::after {
   content: "";
   position: fixed;
@@ -85,6 +86,18 @@ pre {
   font-family: var(--font-mono);
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* Keep natural Japanese clause chunks together when wrapping */
+.ib {
+  display: inline-block;
+}
+
 .container {
   max-width: var(--max-w);
   margin: 0 auto;
@@ -110,7 +123,7 @@ pre {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(8, 11, 21, 0.82);
+  background: rgba(8, 11, 21, 0.86);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-dim);
 }
@@ -122,30 +135,32 @@ pre {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: #fff;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .nav-brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   border: 1px solid rgba(135, 106, 255, 0.5);
 }
 .nav-brand .brand-text {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
 }
 .nav-brand .ver {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   padding: 2px 7px;
   border-radius: 999px;
   background: rgba(0, 229, 255, 0.14);
@@ -156,15 +171,16 @@ pre {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .nav-links a {
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 .nav-links a:hover,
@@ -175,19 +191,22 @@ pre {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
-/* Buttons */
+/* Buttons (never wrap awkwardly mid-phrase!) */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   padding: 11px 20px;
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.9rem;
+  line-height: 1.3;
+  white-space: nowrap;
   cursor: pointer;
   border: 1px solid transparent;
   transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
@@ -224,12 +243,13 @@ pre {
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 4px 11px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 .pill-cyan { background: rgba(0, 229, 255, 0.13); color: var(--cyber-cyan); border: 1px solid rgba(0, 229, 255, 0.36); }
 .pill-purple { background: rgba(135, 106, 255, 0.18); color: #dbd2ff; border: 1px solid rgba(135, 106, 255, 0.42); }
@@ -240,8 +260,8 @@ pre {
 /* ==================== CHAPTER 01: HERO ==================== */
 .hero {
   position: relative;
-  min-height: 94vh;
-  padding: 120px 0 72px;
+  min-height: 92vh;
+  padding: 112px 0 64px;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -276,22 +296,30 @@ pre {
   align-items: center;
 }
 
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
+  gap: 8px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: rgba(92, 61, 196, 0.26);
   border: 1px solid rgba(135, 106, 255, 0.45);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #e3dcff;
-  margin-bottom: 18px;
 }
 .hero-eyebrow .pulse {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--canopy-lime);
   box-shadow: 0 0 10px var(--canopy-lime);
@@ -299,9 +327,9 @@ pre {
 
 .hero h1 {
   margin: 0 0 18px;
-  font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+  font-size: clamp(1.95rem, 4.2vw, 3.35rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.22;
   letter-spacing: -0.02em;
 }
 .hero h1 .grad {
@@ -311,46 +339,47 @@ pre {
 }
 
 .hero-lead {
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-secondary);
-  margin: 0 0 28px;
+  margin: 0 0 26px;
   max-width: 600px;
 }
 
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 .stat-box {
   background: rgba(14, 19, 36, 0.78);
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-md);
-  padding: 13px 15px;
+  padding: 12px 14px;
   backdrop-filter: blur(8px);
 }
 .stat-box .k {
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 600;
 }
 .stat-box .v {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: #fff;
   margin-top: 2px;
+  white-space: nowrap;
 }
 .stat-box .v span {
   color: var(--cyber-cyan);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 /* Hero Visual Showcase Card */
@@ -368,7 +397,6 @@ pre {
   overflow: hidden;
   border: 2px solid rgba(0, 229, 255, 0.38);
   background: #04060d;
-  /* Matches exact 82.7% GBA console width inside 20:9 video, cropping only left/right black bars */
   aspect-ratio: 1.85 / 1;
 }
 .hero-video-frame video {
@@ -378,38 +406,23 @@ pre {
   object-position: center;
   display: block;
 }
-.hero-hud-bar {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  right: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: rgba(6, 9, 18, 0.72);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: #fff;
-}
 .hero-hw-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
   padding: 10px 12px;
   border-radius: 12px;
   background: rgba(7, 10, 20, 0.65);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   color: var(--text-secondary);
 }
 
 /* ==================== PROLOGUE: ORIGIN OF VTX-BOY ==================== */
 .prologue-wrap {
-  padding: 24px 0 64px;
+  padding: 20px 0 64px;
 }
 .prologue-card {
   position: relative;
@@ -455,17 +468,20 @@ pre {
   border-left: 4px solid var(--canopy-lime);
   color: #fff;
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 .prologue-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
+.prologue-tags .pill {
+  white-space: normal;
+}
 
 /* ==================== SECTION HEADERS ==================== */
 .section {
-  padding: 88px 0;
+  padding: 84px 0;
   position: relative;
 }
 .section-alt {
@@ -475,11 +491,11 @@ pre {
 }
 .sec-header {
   max-width: 760px;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 .sec-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--cyber-cyan);
   letter-spacing: 0.08em;
@@ -488,14 +504,14 @@ pre {
 }
 .sec-header h2 {
   margin: 0 0 12px;
-  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 900;
-  line-height: 1.28;
+  line-height: 1.3;
 }
 .sec-header p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 /* ==================== CHAPTER 02-03: STICKY SCROLLYTELLING ==================== */
@@ -517,7 +533,7 @@ pre {
   background: rgba(18, 24, 43, 0.68);
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-lg);
-  padding: 26px 26px;
+  padding: 26px;
   backdrop-filter: blur(10px);
   opacity: 0.38;
   transform: translateY(12px);
@@ -532,15 +548,15 @@ pre {
 }
 .story-step-num {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--cyber-cyan);
   margin-bottom: 8px;
 }
 .story-card h3 {
   margin: 0 0 10px;
-  font-size: 1.26rem;
-  line-height: 1.35;
+  font-size: 1.24rem;
+  line-height: 1.38;
 }
 .story-card p {
   margin: 0 0 14px;
@@ -555,6 +571,14 @@ pre {
 }
 .story-points li {
   margin-bottom: 5px;
+}
+
+/* Mobile-only inline media inside each story card (hidden on PC split-screen) */
+.story-inline-media {
+  display: none;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-dim);
 }
 
 .sticky-stage {
@@ -640,14 +664,13 @@ pre {
   background: #04060c;
 }
 
-/* Latency comparison bars inside Scene 2 */
 .latency-bars {
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   background: rgba(6, 9, 17, 0.72);
-  padding: 14px;
+  padding: 13px;
   border-radius: 12px;
   border: 1px solid var(--border-dim);
 }
@@ -655,11 +678,12 @@ pre {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 .lat-row-head {
   display: flex;
   justify-content: space-between;
+  gap: 8px;
   font-family: var(--font-mono);
 }
 .lat-track {
@@ -680,7 +704,6 @@ pre {
   box-shadow: 0 0 12px var(--cyber-cyan);
 }
 
-/* Simulated OSD Canvas inside Scene 3 */
 .osd-demo-screen {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -688,7 +711,7 @@ pre {
   overflow: hidden;
   background: radial-gradient(circle at 50% 45%, #1d2a44, #090d18);
   border: 2px solid rgba(0, 229, 255, 0.35);
-  padding: 18px;
+  padding: 16px;
   font-family: var(--font-mono);
   color: #fff;
   text-shadow: 2px 2px 0 #000;
@@ -698,14 +721,14 @@ pre {
 }
 .osd-crosshair {
   align-self: center;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   color: var(--canopy-lime);
   letter-spacing: 0.1em;
 }
 .osd-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -714,7 +737,7 @@ pre {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 .style-card {
   position: relative;
@@ -729,18 +752,24 @@ pre {
   border-color: rgba(0, 229, 255, 0.5);
 }
 .style-card.selected {
-  background: linear-gradient(150deg, rgba(92, 61, 196, 0.25), rgba(18, 24, 43, 0.96));
+  background: linear-gradient(150deg, rgba(92, 61, 196, 0.28), rgba(18, 24, 43, 0.96));
   border-color: var(--cyber-cyan);
-  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.16);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 229, 255, 0.18);
 }
 .style-card h3 {
   margin: 10px 0 8px;
-  font-size: 1.24rem;
+  font-size: 1.22rem;
 }
-.style-card p {
+.style-card .style-title-short {
+  display: none;
+}
+.style-card .style-desc-full {
   margin: 0 0 14px;
   color: var(--text-secondary);
   font-size: 0.9rem;
+}
+.style-card .style-desc-short {
+  display: none;
 }
 .style-meta {
   display: flex;
@@ -753,8 +782,17 @@ pre {
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-lg);
   padding: 24px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.bom-panel.flash-update {
+  animation: bomFlash 0.55s ease;
+}
+@keyframes bomFlash {
+  0%   { border-color: var(--cyber-cyan); box-shadow: 0 0 24px rgba(0, 229, 255, 0.28); }
+  100% { border-color: var(--border-dim); box-shadow: none; }
 }
 
+/* Tables (Desktop standard table; Mobile stacked zero-scroll cards!) */
 .table-scroll {
   overflow-x: auto;
   border-radius: var(--radius-md);
@@ -764,13 +802,13 @@ table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
-  min-width: 600px;
 }
 th,
 td {
   padding: 12px 15px;
   text-align: left;
   border-bottom: 1px solid rgba(138, 156, 255, 0.12);
+  vertical-align: top;
 }
 th {
   background: rgba(92, 61, 196, 0.2);
@@ -787,6 +825,13 @@ td {
 td strong {
   color: #fff;
 }
+.col-qty {
+  text-align: center;
+  white-space: nowrap;
+}
+.m-qty-pill {
+  display: none;
+}
 
 /* ==================== CHAPTER 05: ILLUSTRATED WIRING & OSD & 3D STL ==================== */
 .tab-bar {
@@ -799,11 +844,12 @@ td strong {
   background: var(--bg-card);
   border: 1px solid var(--border-dim);
   color: var(--text-secondary);
-  padding: 10px 16px;
+  padding: 10px 15px;
   border-radius: 10px;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -841,6 +887,19 @@ td strong {
   height: auto;
 }
 
+/* G39 Analog Manual 2-column grid (collapses cleanly on mobile!) */
+.g39-guide-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 22px;
+  align-items: center;
+}
+.g39-guide-grid img {
+  border-radius: 10px;
+  border: 1px solid var(--border-dim);
+  width: 100%;
+}
+
 .fc-canopy-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -852,10 +911,11 @@ td strong {
   border: 1px solid var(--border-dim);
   border-radius: var(--radius-lg);
   padding: 24px;
+  min-width: 0;
 }
 .panel-box h3 {
   margin: 0 0 12px;
-  font-size: 1.15rem;
+  font-size: 1.14rem;
 }
 
 .code-block {
@@ -865,7 +925,7 @@ td strong {
   border-radius: 10px;
   padding: 14px 16px;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: #dff0ff;
   margin: 12px 0;
   overflow-x: auto;
@@ -893,11 +953,12 @@ td strong {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #1a2440, #070a14);
+  background: radial-gradient(circle at 50% 38%, #1d2a4a, #070a14);
   border: 1px solid rgba(124, 255, 58, 0.35);
-  height: 230px;
+  height: 240px;
   margin: 12px 0;
   cursor: grab;
+  touch-action: pan-y;
 }
 .stl-canvas-wrap:active {
   cursor: grabbing;
@@ -914,7 +975,7 @@ td strong {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--canopy-lime);
-  background: rgba(5, 8, 16, 0.75);
+  background: rgba(5, 8, 16, 0.78);
   padding: 3px 8px;
   border-radius: 6px;
   pointer-events: none;
@@ -994,7 +1055,7 @@ td strong {
 .dvr-btn strong {
   display: block;
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   margin-bottom: 2px;
 }
 .dvr-btn span {
@@ -1026,6 +1087,19 @@ td strong {
   background: rgba(255, 176, 32, 0.12);
   border: 1px solid rgba(255, 176, 32, 0.45);
   color: #ffe2ad;
+}
+
+.ws-mobile-dl-cta {
+  display: none;
+}
+.flasher-card.is-unsupported-mobile .ws-desktop-controls {
+  display: none;
+}
+.flasher-card.is-unsupported-mobile .ws-mobile-dl-cta {
+  display: block;
+}
+.flasher-card.is-unsupported-mobile .ws-banner {
+  margin-bottom: 16px;
 }
 
 .ws-roles {
@@ -1095,6 +1169,7 @@ td strong {
 .ws-progress-top {
   display: flex;
   justify-content: space-between;
+  gap: 10px;
   font-size: 0.82rem;
   font-family: var(--font-mono);
   margin-bottom: 8px;
@@ -1223,6 +1298,7 @@ details.faq-item summary::after {
   font-family: var(--font-mono);
   font-size: 1.2rem;
   color: var(--cyber-cyan);
+  flex-shrink: 0;
 }
 details.faq-item[open] summary::after {
   content: "−";
@@ -1268,14 +1344,13 @@ details.faq-item[open] summary::after {
   transform: translateY(0);
 }
 
-/* Responsive & Reduced Motion */
+/* ==================== TABLET & MOBILE OPTIMIZATIONS ==================== */
 @media (max-width: 980px) {
   .nav-links {
     display: none;
   }
   .hero-grid,
   .scrolly-grid,
-  .style-cards,
   .fc-canopy-grid,
   .viewer-showcase-grid,
   .ws-roles,
@@ -1283,25 +1358,238 @@ details.faq-item[open] summary::after {
   .safety-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Fix Mobile Issue #1: Show each Scene's media inline right inside its own card! */
+  .sticky-stage {
+    display: none;
+  }
   .story-cards {
-    gap: 28px;
-    padding: 12px 0;
+    gap: 20px;
+    padding: 4px 0;
   }
   .story-card {
     opacity: 1;
     transform: none;
+    padding: 20px 18px;
+    background: rgba(20, 28, 52, 0.92);
+    border-color: rgba(138, 156, 255, 0.26);
   }
-  .sticky-stage {
-    position: static;
+  .story-inline-media {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .nav-inner {
+    padding: 9px 14px;
+  }
+  #navSecondaryCta {
+    display: none;
+  }
+  .nav-brand .brand-text {
+    font-size: 0.95rem;
+  }
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+
+  .hero {
     min-height: auto;
+    padding: 86px 0 44px;
+  }
+  .hero h1 {
+    font-size: 1.82rem;
+  }
+  .hero-lead {
+    font-size: 0.93rem;
+    margin-bottom: 20px;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+    font-size: 0.88rem;
+    padding: 12px 16px;
+  }
+  .hero-stats {
+    gap: 8px;
+  }
+  .stat-box {
+    padding: 10px 10px;
+  }
+  .stat-box .k {
+    font-size: 0.66rem;
+  }
+  .stat-box .v {
+    font-size: 1.02rem;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+  .sec-header {
+    margin-bottom: 26px;
+  }
+
+  .prologue-wrap {
+    padding: 12px 0 44px;
   }
   .prologue-card {
     grid-template-columns: 1fr;
-    padding: 24px 22px;
-    text-align: left;
+    padding: 22px 18px;
+    gap: 14px;
   }
   .prologue-icon-box {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+  .prologue-icon-box img {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+  }
+
+  /* Fix Mobile Issue #2: Compact 2-column side-by-side Style A/B selector so BOM stays visible! */
+  .style-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .style-card {
+    padding: 13px 12px;
+    border-radius: 14px;
+  }
+  .style-card .style-title-full,
+  .style-card .style-desc-full,
+  .style-card .style-meta {
+    display: none;
+  }
+  .style-card .style-title-short {
+    display: block;
+    margin: 8px 0 4px;
+    font-size: 0.96rem;
+    line-height: 1.3;
+  }
+  .style-card .style-desc-short {
+    display: block;
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+  .style-card .pill {
+    font-size: 0.65rem;
+    padding: 2px 7px;
+  }
+
+  .bom-panel,
+  .wiring-panel,
+  .panel-box,
+  .dl-card,
+  .flasher-card {
+    padding: 18px 16px;
+  }
+
+  /* Fix Mobile Issue #3: Zero-horizontal-scroll stacked card rows for ALL tables! */
+  .table-scroll {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+  table.responsive-table,
+  table.responsive-table tbody,
+  table.responsive-table tr,
+  table.responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  table.responsive-table thead {
+    display: none;
+  }
+  table.responsive-table tr {
+    background: rgba(8, 12, 24, 0.72);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  table.responsive-table tr:last-child {
+    margin-bottom: 0;
+  }
+  table.responsive-table td {
+    padding: 3px 0;
+    border: none;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+  /* BOM mobile row layout */
+  table.responsive-table td.col-qty {
+    display: none;
+  }
+  .m-part-header {
+    display: flex;
+    justify-content: space-between;
     align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+  .m-qty-pill {
+    display: inline-block;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 229, 255, 0.14);
+    color: var(--cyber-cyan);
+    border: 1px solid rgba(0, 229, 255, 0.32);
+  }
+  /* Wiring table mobile data-labels */
+  table.responsive-table td[data-label] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+  table.responsive-table td[data-label]::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--cyber-cyan);
+    background: rgba(0, 229, 255, 0.1);
+    padding: 1px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+
+  /* Fix Mobile Issue #4: G39 analog button guide stacks cleanly */
+  .g39-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .g39-guide-grid img {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  /* Clean 2-column tab bars on mobile so button labels don't look ragged */
+  .tab-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .tab-btn {
+    padding: 9px 10px;
+    font-size: 0.77rem;
+    text-align: center;
   }
 }
 

@@ -1,5 +1,5 @@
 {
-  "version": "4.1",
+  "version": "4.1.4",
   "targets": {
     "tx": {
       "id": "tx",
