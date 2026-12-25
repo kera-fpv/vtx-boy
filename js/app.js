@@ -320,4 +320,73 @@
       });
     });
   });
+
+  // 8. SNS Share (X, LINE, Copy URL, Native Web Share API)
+  const CANONICAL_URL = "https://kera-fpv.github.io/vtx-boy/";
+  const shareUrl =
+    window.location.protocol === "https:"
+      ? window.location.origin + window.location.pathname
+      : CANONICAL_URL;
+  const shareTitle = "VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム";
+  const shareText =
+    "汎用マイコン（XIAO ESP32S3 / ATOM Lite）でつくる1万円未満・免許不要の自作FPVシステム「VTX-BOY」\nPC・Android 2眼VR・アナログゴーグル両対応、ブラウザから直接ファーム書込OK！";
+  const shareHashtags = "VTXBOY,FPV,ESP32";
+
+  if (typeof navigator.share === "function") {
+    document.querySelectorAll('[data-share="native"]').forEach((btn) => {
+      btn.hidden = false;
+    });
+  }
+
+  document.querySelectorAll("[data-share]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const target = btn.dataset.share;
+      if (target === "x") {
+        const intentUrl =
+          "https://twitter.com/intent/tweet?text=" +
+          encodeURIComponent(shareText) +
+          "&url=" +
+          encodeURIComponent(shareUrl) +
+          "&hashtags=" +
+          encodeURIComponent(shareHashtags);
+        window.open(intentUrl, "_blank", "noopener,noreferrer");
+      } else if (target === "line") {
+        const lineUrl =
+          "https://social-plugins.line.me/lineit/share?url=" +
+          encodeURIComponent(shareUrl) +
+          "&text=" +
+          encodeURIComponent(shareText);
+        window.open(lineUrl, "_blank", "noopener,noreferrer");
+      } else if (target === "copy") {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = shareUrl;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          showToast("共有URLをコピーしました");
+        } catch (_) {
+          showToast("URLのコピーに失敗しました");
+        }
+      } else if (target === "native" && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            url: shareUrl,
+          });
+        } catch (_) {
+          // User cancelled native share sheet
+        }
+      }
+    });
+  });
 })();

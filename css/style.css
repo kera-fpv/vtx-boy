@@ -1711,6 +1711,110 @@ tr.row-vtxboy td {
   }
 }
 
+/* ==================== SNS SHARE BAR ==================== */
+.hero-share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.share-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-bar-center {
+  justify-content: center;
+}
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.share-btn[hidden] {
+  display: none;
+}
+.share-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.share-btn:hover {
+  transform: translateY(-1px);
+}
+.share-btn-x {
+  background: #0d1018;
+  color: #f3f6ff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.share-btn-x:hover {
+  background: #000;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.share-btn-line {
+  background: rgba(6, 199, 85, 0.14);
+  color: #5ef296;
+  border: 1px solid rgba(6, 199, 85, 0.42);
+}
+.share-btn-line:hover {
+  background: rgba(6, 199, 85, 0.25);
+  border-color: rgba(6, 199, 85, 0.75);
+  box-shadow: 0 6px 18px rgba(6, 199, 85, 0.22);
+}
+.share-btn-copy,
+.share-btn-native {
+  background: rgba(21, 29, 52, 0.85);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-dim);
+}
+.share-btn-copy:hover,
+.share-btn-native:hover {
+  color: #fff;
+  border-color: rgba(0, 229, 255, 0.55);
+  background: rgba(0, 229, 255, 0.12);
+}
+.footer-share-box {
+  margin: 0 auto 24px;
+  padding-bottom: 22px;
+  max-width: 560px;
+  border-bottom: 1px solid rgba(138, 156, 255, 0.14);
+}
+.footer-share-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+  .hero-share-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .share-btn {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

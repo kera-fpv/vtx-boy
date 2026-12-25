@@ -5,11 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム（紹介・導入ガイド・Web書き込み）</title>
   <meta name="description" content="技適取得済みの汎用マイコン（Seeed Studio XIAO ESP32S3 / M5Stack ATOM Lite）で構築する自作FPV映像伝送システム VTX-BOY。実測約53msの軽快なレスポンス、Betaflight/ArduPilot デジタルOSD、PC/Androidビューア・2眼VR・アナログゴーグル出力対応。" />
+  <link rel="canonical" href="https://kera-fpv.github.io/vtx-boy/" />
+  <!-- Open Graph / SNS Share Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VTX-BOY" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://kera-fpv.github.io/vtx-boy/" />
+  <meta property="og:title" content="VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
+  <meta property="og:description" content="1万円未満・免許不要！Seeed XIAO ESP32S3 / M5Stack ATOM Lite でつくる低遅延自作FPVシステム。PC・Android 2眼VR・既存アナログゴーグル両対応、ブラウザから直接ファーム書込可能。" />
+  <meta property="og:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="VTX-BOY 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
+  <!-- X (Twitter) Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
+  <meta name="twitter:description" content="1万円未満・免許不要！Seeed XIAO ESP32S3 / M5Stack ATOM Lite でつくる低遅延自作FPVシステム。PC・Android 2眼VR・アナログゴーグル両対応、ブラウザから直接書込OK。" />
+  <meta name="twitter:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png" />
+  <meta name="twitter:image:alt" content="VTX-BOY 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
   <link rel="icon" type="image/png" href="./assets/images/icon_round.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=4.1.5" />
+  <link rel="stylesheet" href="./css/style.css?v=4.1.5b" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -84,6 +102,28 @@
           <div class="stat-box">
             <div class="k">デジタルOSD</div>
             <div class="v">BF <span>/</span> Ardu</div>
+          </div>
+        </div>
+
+        <div class="hero-share-row" aria-label="SNSでシェア">
+          <span class="share-label">SHARE</span>
+          <div class="share-bar">
+            <button type="button" class="share-btn share-btn-x" data-share="x">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span>X でシェア</span>
+            </button>
+            <button type="button" class="share-btn share-btn-line" data-share="line">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+              <span>LINE</span>
+            </button>
+            <button type="button" class="share-btn share-btn-copy" data-share="copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>URLコピー</span>
+            </button>
+            <button type="button" class="share-btn share-btn-native" data-share="native" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+              <span>共有</span>
+            </button>
           </div>
         </div>
       </div>
@@ -1229,6 +1269,28 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-share-box">
+        <div class="footer-share-title">VTX-BOY を SNS でシェアする</div>
+        <div class="share-bar share-bar-center">
+          <button type="button" class="share-btn share-btn-x" data-share="x">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            <span>X でポスト</span>
+          </button>
+          <button type="button" class="share-btn share-btn-line" data-share="line">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            <span>LINE で送る</span>
+          </button>
+          <button type="button" class="share-btn share-btn-copy" data-share="copy">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>URL をコピー</span>
+          </button>
+          <button type="button" class="share-btn share-btn-native" data-share="native" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            <span>端末で共有</span>
+          </button>
+        </div>
+      </div>
+
       <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:10px; color:#fff; font-family:var(--font-display); font-weight:800;">
         <img src="./assets/images/icon_round.png" alt="VTX-BOY" style="width:28px; height:28px; border-radius:7px;" />
         VTX-BOY FIRMWARE &amp; VIEWER SUITE v4.1.5
@@ -1244,7 +1306,7 @@
 
   <div class="toast" id="toast">コピーしました</div>
 
-  <script src="./js/app.js?v=4.1.5"></script>
+  <script src="./js/app.js?v=4.1.5b"></script>
   <script src="./js/webserial-flasher.js?v=4.1.5"></script>
 </body>
 </html>
