@@ -88,21 +88,21 @@
     <text x="116" y="136" fill="#9aa7c7" font-size="10" font-weight="700" text-anchor="middle">裏面ピンソケット接続先</text>
 
     <!-- Left Header inside ATOM (SPI side: G33, G23, G19, G22) -->
-    <!-- G33 (MOSI) -> global y = 108 + 157 = 265 -->
+    <!-- G33 (MOSI) -> global y = 265 -->
     <rect x="38" y="150" width="16" height="15" rx="2" fill="#ffd25a"/><text x="60" y="162" fill="#7cff3a" font-family="monospace" font-size="10.5" font-weight="700">G33(MOSI)</text>
-    <!-- G23 (SCLK) -> global y = 108 + 181 = 289 -->
+    <!-- G23 (SCLK) -> global y = 289 -->
     <rect x="38" y="174" width="16" height="15" rx="2" fill="#ffd25a"/><text x="60" y="186" fill="#00e5ff" font-family="monospace" font-size="10.5" font-weight="700">G23(SCLK)</text>
-    <!-- G19 (CS)   -> global y = 108 + 205 = 313 -->
+    <!-- G19 (CS)   -> global y = 313 -->
     <rect x="38" y="198" width="16" height="15" rx="2" fill="#ffd25a"/><text x="60" y="210" fill="#d5c7ff" font-family="monospace" font-size="10.5" font-weight="700">G19(CS)</text>
-    <!-- G22 (RDY)  -> global y = 108 + 229 = 337 -->
+    <!-- G22 (RDY)  -> global y = 337 -->
     <rect x="38" y="222" width="16" height="15" rx="2" fill="#ffd25a"/><text x="60" y="234" fill="#ffb020" font-family="monospace" font-size="10.5" font-weight="700">G22(RDY)</text>
 
-    <!-- Right Header inside ATOM aligned directly with VRX Bay Pins 4, 2, 1 (bottom-up)! -->
-    <!-- G25 (CVBS) -> local y=162..177 (mid 170 -> global y = 278, aligns straight with Pin 4 VIDEO!) -->
-    <rect x="178" y="162" width="16" height="15" rx="2" fill="#ffd25a" stroke="#fff"/><text x="172" y="174" fill="#ffe066" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">G25</text>
-    <!-- GND -> local y=218..233 (mid 226 -> global y = 334, aligns straight with Pin 2 GND!) -->
-    <rect x="178" y="218" width="16" height="15" rx="2" fill="#ffd25a"/><text x="172" y="230" fill="#dce4f7" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">GND</text>
-    <!-- 5V  -> local y=246..261 (mid 254 -> global y = 362, aligns straight with Pin 1 +5V!) -->
+    <!-- Right Header inside ATOM aligned cleanly with VRX Bay Pins 6 (VIDEO), 3 (GND), 1 (+5V) -->
+    <!-- G25 (CVBS) -> local y=150..165 (mid 158 -> global y=266, steps up cleanly to Pin 6 VIDEO at y=222) -->
+    <rect x="178" y="150" width="16" height="15" rx="2" fill="#ffd25a" stroke="#fff"/><text x="172" y="162" fill="#ffe066" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">G25</text>
+    <!-- GND -> local y=190..205 (mid 198 -> global y=306, straight into Pin 3 GND!) -->
+    <rect x="178" y="190" width="16" height="15" rx="2" fill="#ffd25a"/><text x="172" y="202" fill="#dce4f7" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">GND</text>
+    <!-- 5V  -> local y=246..261 (mid 254 -> global y=362, straight into Pin 1 +5V!) -->
     <rect x="178" y="246" width="16" height="15" rx="2" fill="#ffd25a"/><text x="172" y="258" fill="#ff6b86" font-family="monospace" font-size="11" font-weight="700" text-anchor="end">5V</text>
 
     <text x="116" y="318" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">RX-CVBS: M5Stack ATOM Lite</text>
@@ -110,9 +110,6 @@
   </g>
 
   <!-- ==================== SPI WIRES (XIAO <-> ATOM, < 5cm!) ==================== -->
-  <rect x="224" y="76" width="164" height="26" rx="13" fill="#2a1d08" stroke="#ffb020" stroke-width="1.5"/>
-  <text x="306" y="93" fill="#ffd074" font-size="11" font-weight="700" text-anchor="middle">⚡ SPI配線は 5cm 以内！</text>
-
   <!-- D10(198, 241) -> G33(422, 265) MOSI Lime -->
   <path d="M 198 241 L 315 241 L 315 265 L 422 265" fill="none" stroke="#7cff3a" stroke-width="3.5" stroke-linejoin="round"/>
   <!-- D8(198, 289) -> G23(422, 289) SCLK Cyan -->
@@ -120,36 +117,40 @@
   <!-- D7(198, 313) <- G22(422, 337) READY Amber -->
   <path d="M 198 313 L 284 313 L 284 337 L 422 337" fill="none" stroke="#ffb020" stroke-width="3.5" stroke-linejoin="round"/>
   <!-- D6(52, 313) -> loops under -> G19(422, 313) CS Purple -->
-  <path d="M 52 313 L 28 313 L 28 432 L 352 432 L 352 313 L 422 313" fill="none" stroke="#9d82ff" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 52 313 L 28 313 L 28 432 L 354 432 L 354 313 L 422 313" fill="none" stroke="#9d82ff" stroke-width="3.5" stroke-linejoin="round"/>
   <rect x="134" y="420" width="168" height="22" rx="11" fill="#1c1638" stroke="#9d82ff"/>
   <text x="218" y="435" fill="#dcd2ff" font-size="10.5" font-weight="700" text-anchor="middle">D6 ──▶ G19 (CS信号)</text>
 
-  <!-- ==================== SHARED POWER BUS + CVBS RESISTOR TO 9-PIN BAY ==================== -->
-  <!-- 1. G25(578, 278) -> 75-150 Ohm Resistor -> Bay Pin 4 VIDEO (810, 278) [STRAIGHT LINE!] -->
-  <line x1="578" y1="278" x2="646" y2="278" stroke="#ffe066" stroke-width="4"/>
-  <g transform="translate(646, 262)">
-    <rect x="0" y="3" width="86" height="26" rx="10" fill="#d8b989" stroke="#8c6d3f" stroke-width="2"/>
+  <!-- SPI 5cm Notice Badge placed cleanly in open space (x=196..346, y=362..390) with ZERO wire overlap! -->
+  <rect x="196" y="362" width="150" height="28" rx="14" fill="#2a1d08" stroke="#ffb020" stroke-width="1.5"/>
+  <text x="271" y="380" fill="#ffd074" font-size="11" font-weight="700" text-anchor="middle">⚡ SPI配線は 5cm 以内!</text>
+
+  <!-- ==================== SHARED POWER BUS + CVBS RESISTOR TO 9-PIN BAY (Pins 6, 3, 1) ==================== -->
+  <!-- 1. G25(578, 266) -> steps up cleanly to y=222 -> 75-150 Ohm Resistor -> Bay Pin 6 VIDEO (810, 222) -->
+  <path d="M 578 266 L 648 266 L 648 222 L 664 222" fill="none" stroke="#ffe066" stroke-width="4" stroke-linejoin="round"/>
+  <g transform="translate(664, 206)">
+    <rect x="0" y="3" width="84" height="26" rx="10" fill="#d8b989" stroke="#8c6d3f" stroke-width="2"/>
     <rect x="16" y="3" width="7" height="26" fill="#7b3fe4"/>
     <rect x="30" y="3" width="7" height="26" fill="#1c9e4b"/>
     <rect x="44" y="3" width="7" height="26" fill="#222222"/>
-    <rect x="66" y="3" width="6" height="26" fill="#d4af37"/>
-    <text x="43" y="-7" fill="#ffe066" font-size="11.5" font-weight="700" text-anchor="middle">直列抵抗 75Ω〜150Ω</text>
+    <rect x="64" y="3" width="6" height="26" fill="#d4af37"/>
+    <text x="42" y="-8" fill="#ffe066" font-size="11.5" font-weight="700" text-anchor="middle">直列抵抗 75Ω〜150Ω</text>
   </g>
-  <line x1="732" y1="278" x2="810" y2="278" stroke="#ffe066" stroke-width="4"/>
+  <line x1="748" y1="222" x2="810" y2="222" stroke="#ffe066" stroke-width="4"/>
 
-  <!-- 2. GND Bus: XIAO GND(198, 193) -> top bus -> drops at x=614 to ATOM GND(578, 334) & continues straight to Bay Pin 2 GND(810, 334)! -->
-  <path d="M 198 193 L 352 193 L 352 104 L 614 104 L 614 334 L 578 334" fill="none" stroke="#9aa7c7" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="614" cy="334" r="4.5" fill="#dce4f7"/>
-  <line x1="614" y1="334" x2="810" y2="334" stroke="#9aa7c7" stroke-width="3.5"/>
-  <text x="708" y="326" fill="#dce4f7" font-size="10.5" font-weight="700" text-anchor="middle">共通 GND</text>
+  <!-- 2. GND Bus: XIAO GND(198, 193) -> top bus (y=102) -> drops at x=612 to ATOM GND(578, 306) & straight to Bay Pin 3 GND(810, 306) -->
+  <path d="M 198 193 L 352 193 L 352 102 L 612 102 L 612 306 L 578 306" fill="none" stroke="#9aa7c7" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="612" cy="306" r="4.5" fill="#dce4f7"/>
+  <line x1="612" y1="306" x2="810" y2="306" stroke="#9aa7c7" stroke-width="3.5"/>
+  <text x="712" y="298" fill="#dce4f7" font-size="10.5" font-weight="700" text-anchor="middle">共通 GND（ピン3）</text>
 
-  <!-- 3. +5V Bus: XIAO 5V(198, 169) -> top bus -> drops at x=632 to ATOM 5V(578, 362) & continues straight to Bay Pin 1 +5V(810, 362)! -->
-  <path d="M 198 169 L 334 169 L 334 88 L 632 88 L 632 362 L 578 362" fill="none" stroke="#ff3b5c" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="632" cy="362" r="4.5" fill="#ff8599"/>
-  <line x1="632" y1="362" x2="810" y2="362" stroke="#ff3b5c" stroke-width="4"/>
-  <text x="716" y="380" fill="#ff8599" font-size="10.5" font-weight="700" text-anchor="middle">ゴーグル +5V 給電</text>
+  <!-- 3. +5V Bus: XIAO 5V(198, 169) -> top bus (y=86) -> drops at x=630 to ATOM 5V(578, 362) & straight to Bay Pin 1 +5V(810, 362) -->
+  <path d="M 198 169 L 334 169 L 334 86 L 630 86 L 630 362 L 578 362" fill="none" stroke="#ff3b5c" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="630" cy="362" r="4.5" fill="#ff8599"/>
+  <line x1="630" y1="362" x2="810" y2="362" stroke="#ff3b5c" stroke-width="4"/>
+  <text x="716" y="381" fill="#ff8599" font-size="10.5" font-weight="700" text-anchor="middle">ゴーグル +5V 給電（ピン1）</text>
 
-  <!-- ==================== 3. RIGHT: 9-PIN VRX BAY (BOTTOM-UP: 1 AT BOTTOM -> 9 AT TOP!) ==================== -->
+  <!-- ==================== 3. RIGHT: 9-PIN VRX BAY (BOTTOM-UP: 1=+5V, 3=GND, 6=VIDEO!) ==================== -->
   <g transform="translate(810, 108)">
     <text x="70" y="-20" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">ゴーグル 9ピンベイ</text>
     <text x="70" y="-5" fill="#00e5ff" font-size="10.5" font-weight="700" text-anchor="middle">（下から 1, 2, … 9番ピン）</text>
@@ -157,26 +158,26 @@
     <rect x="0" y="4" width="140" height="278" rx="12" fill="#151b2b" stroke="#5d6e96" stroke-width="2.5"/>
 
     <!-- Pins 9 down to 1 (Top = Pin 9, Bottom = Pin 1!) -->
-    <!-- Pin 9 (local y=20..40, mid=30) -->
+    <!-- Pin 9 -->
     <rect x="10" y="20" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="35" fill="#69779b" font-family="monospace" font-size="10.5">9: 空き</text>
-    <!-- Pin 8 (local y=48..68) -->
+    <!-- Pin 8 -->
     <rect x="10" y="48" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="63" fill="#69779b" font-family="monospace" font-size="10.5">8: 空き</text>
-    <!-- Pin 7 (local y=76..96) -->
+    <!-- Pin 7 -->
     <rect x="10" y="76" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="91" fill="#69779b" font-family="monospace" font-size="10.5">7: 空き</text>
-    <!-- Pin 6 (local y=104..124) -->
-    <rect x="10" y="104" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="119" fill="#69779b" font-family="monospace" font-size="10.5">6: 空き</text>
-    <!-- Pin 5 (local y=132..152) -->
+    <!-- Pin 6: VIDEO IN (local y=104..124, mid=114 -> global y=222!) -->
+    <rect x="10" y="104" width="20" height="20" rx="3" fill="#ffe066" stroke="#fff" stroke-width="1.5"/><text x="38" y="119" fill="#ffe066" font-family="monospace" font-size="11.5" font-weight="700">6: VIDEO</text>
+    <!-- Pin 5 -->
     <rect x="10" y="132" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="147" fill="#69779b" font-family="monospace" font-size="10.5">5: 空き</text>
-    <!-- Pin 4: VIDEO IN (local y=160..180, mid=170 -> global y=278!) -->
-    <rect x="10" y="160" width="20" height="20" rx="3" fill="#ffe066" stroke="#fff" stroke-width="1.5"/><text x="38" y="175" fill="#ffe066" font-family="monospace" font-size="11.5" font-weight="700">4: VIDEO</text>
-    <!-- Pin 3: RSSI/NC (local y=188..208) -->
-    <rect x="10" y="188" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="203" fill="#69779b" font-family="monospace" font-size="10.5">3: 空き</text>
-    <!-- Pin 2: GND (local y=216..236, mid=226 -> global y=334!) -->
-    <rect x="10" y="216" width="20" height="20" rx="3" fill="#9aa7c7" stroke="#fff" stroke-width="1.5"/><text x="38" y="231" fill="#dce4f7" font-family="monospace" font-size="11.5" font-weight="700">2: GND</text>
+    <!-- Pin 4 -->
+    <rect x="10" y="160" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="175" fill="#69779b" font-family="monospace" font-size="10.5">4: 空き</text>
+    <!-- Pin 3: GND (local y=188..208, mid=198 -> global y=306!) -->
+    <rect x="10" y="188" width="20" height="20" rx="3" fill="#9aa7c7" stroke="#fff" stroke-width="1.5"/><text x="38" y="203" fill="#dce4f7" font-family="monospace" font-size="11.5" font-weight="700">3: GND</text>
+    <!-- Pin 2: GND予備(空き) -->
+    <rect x="10" y="216" width="20" height="20" rx="3" fill="#2c344a"/><text x="38" y="231" fill="#69779b" font-family="monospace" font-size="10.5">2: 空き</text>
     <!-- Pin 1: +5V AT BOTTOM! (local y=244..264, mid=254 -> global y=362!) -->
     <rect x="10" y="244" width="20" height="20" rx="3" fill="#ff3b5c" stroke="#fff" stroke-width="1.5"/><text x="38" y="259" fill="#ff8599" font-family="monospace" font-size="11.5" font-weight="700">1: +5V</text>
 
-    <!-- Upward Direction Indicator on far right inside bay box -->
+    <!-- Upward Direction Indicator -->
     <line x1="124" y1="258" x2="124" y2="32" stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="3 3"/>
     <polygon points="124,24 119,34 129,34" fill="#00e5ff"/>
     <text x="124" y="274" fill="#00e5ff" font-size="9" font-weight="700" text-anchor="middle">下=1</text>
@@ -186,6 +187,6 @@
 
   <!-- Bottom Safety Strip -->
   <rect x="24" y="484" width="932" height="54" rx="10" fill="rgba(255,59,92,0.12)" stroke="rgba(255,59,92,0.42)"/>
-  <text x="42" y="507" fill="#ffb3c0" font-size="12" font-weight="700">⚠ 重要①：ゴーグル機種によりピン仕様が異なる場合があります。差し込む前に必ずテスターで +5V（一番下）と GND を実測確認してください。</text>
+  <text x="42" y="507" fill="#ffb3c0" font-size="12" font-weight="700">⚠ 重要①：ゴーグル機種によりピン仕様が異なる場合があります。差し込む前に必ずテスターで +5V（1番）と GND（3番）を実測確認してください。</text>
   <text x="42" y="527" fill="#ffb3c0" font-size="12" font-weight="700">⚠ 重要②：USBケーブルを繋ぐときは必ずゴーグルからモジュールを取り外してください（5V電源の衝突による破損防止）。</text>
 </svg>

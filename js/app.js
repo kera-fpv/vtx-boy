@@ -24,7 +24,7 @@
     const heroSecondary = document.getElementById("heroSecondaryCta");
     if (heroPrimary) {
       heroPrimary.href = "#downloads";
-      heroPrimary.innerHTML = "📦 アプリ・v4.1.4 パッケージをDL";
+      heroPrimary.innerHTML = "📦 アプリ・v4.1.5 パッケージをDL";
     }
     if (heroSecondary) {
       heroSecondary.href = "#wiring";
@@ -166,7 +166,12 @@
       {
         part: "Seeed Studio XIAO ESP32S3（通常版またはSense）",
         qty: "1",
-        note: "地上受信側（RX-RF）。付属U.FLアンテナを取り付けてUSB-C接続するだけで受信機になります。"
+        note: "地上受信側（RX-RF）。USB-C接続するだけでデジタル受信機になります。"
+      },
+      {
+        part: "XIAO ESP32C3/S3用 2.4GHz ロッドアンテナ",
+        qty: "1",
+        note: "RX-RF（受信側）の付属アンテナと交換して装着します。このアンテナに変えるだけで貫通力・通信距離がストックアンテナと比べて劇的に改善します。"
       },
       {
         part: "データ転送対応 USB-C ケーブル（OTG対応）",
@@ -177,18 +182,23 @@
         part: "FC / 5V電源配線用シリコン細線（AWG28〜30）",
         qty: "適量",
         note: "機体側 TX への 5V BEC 給電＋FC UART 接続の計4本（単体カメラ用途なら電源2本のみ）。"
-      },
-      {
-        part: "（任意）3Dプリント キャノピー",
-        qty: "1",
-        note: "TinyWhoop搭載時に便利な15°マウント（本ページからSTLデータを無料DL可能）。"
       }
     ],
     analog: [
       {
-        part: "XIAO ESP32S3 Sense（TX）＋ XIAO ESP32S3（RX-RF）",
-        qty: "各1",
-        note: "基本の無線送受信ペア。どちらも必ず付属U.FLアンテナを取り付けて使用します。"
+        part: "Seeed Studio XIAO ESP32S3 Sense",
+        qty: "1",
+        note: "機体送信側（TX）。カメラ基板・付属U.FLアンテナ付きモデル（付属ヒートシンクは長時間据え置きテスト時など必要に応じて推奨）。"
+      },
+      {
+        part: "Seeed Studio XIAO ESP32S3（通常版またはSense）",
+        qty: "1",
+        note: "地上受信側（RX-RF）。ATOM Lite と並べて VRX モジュールを構成します。"
+      },
+      {
+        part: "XIAO ESP32C3/S3用 2.4GHz ロッドアンテナ",
+        qty: "1",
+        note: "RX-RF（受信側）の付属アンテナと交換して装着します。このアンテナに変えるだけで貫通力・通信距離がストックアンテナと比べて劇的に改善します。"
       },
       {
         part: "M5Stack ATOM Lite（初代 ESP32-PICO-D4）",
@@ -203,7 +213,7 @@
       {
         part: "カーボン抵抗 75Ω 〜 150Ω（1/4W等）",
         qty: "1本",
-        note: "ATOM Lite G25端子からゴーグルVIDEO入力への出力保護・インピーダンス整合用直列抵抗。"
+        note: "ATOM Lite G25端子からゴーグルVIDEO入力（6番ピン）への出力保護・インピーダンス整合用直列抵抗。"
       },
       {
         part: "基板間配線用細線（AWG26〜30）",

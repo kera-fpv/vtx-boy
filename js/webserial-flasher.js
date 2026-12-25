@@ -40,7 +40,7 @@
   const S3_RTC_WDT_WKEY     = 0x50d83aa1;
 
   const FALLBACK_MANIFEST = {
-    version: "4.1.4",
+    version: "4.1.5",
     targets: {
       tx: {
         id: "tx",

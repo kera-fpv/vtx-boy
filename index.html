@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム（紹介・導入ガイド・Web書き込み）</title>
-  <meta name="description" content="技適取得済みの汎用マイコン（Seeed Studio XIAO ESP32S3 / M5Stack ATOM Lite）で構築する屋内・短距離通信用 自作FPV映像伝送システム VTX-BOY。実測約53msの軽快なレスポンス、Betaflight/ArduPilot デジタルOSD、PC/Androidビューア・2眼VR・アナログゴーグル出力対応。" />
+  <meta name="description" content="技適取得済みの汎用マイコン（Seeed Studio XIAO ESP32S3 / M5Stack ATOM Lite）で構築する自作FPV映像伝送システム VTX-BOY。実測約53msの軽快なレスポンス、Betaflight/ArduPilot デジタルOSD、PC/Androidビューア・2眼VR・アナログゴーグル出力対応。" />
   <link rel="icon" type="image/png" href="./assets/images/icon_round.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=4.1.4d" />
+  <link rel="stylesheet" href="./css/style.css?v=4.1.5" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -20,7 +20,7 @@
       <a href="#top" class="nav-brand">
         <img src="./assets/images/icon_round.png" alt="VTX-BOY" />
         <span class="brand-text">VTX-BOY</span>
-        <span class="ver">v4.1.4</span>
+        <span class="ver">v4.1.5</span>
       </a>
 
       <ul class="nav-links">
@@ -31,12 +31,13 @@
         <li><a href="#viewer">DVR映像・操作</a></li>
         <li><a href="#webflasher">Web書き込み</a></li>
         <li><a href="#downloads">配布・DL</a></li>
+        <li><a href="#comparison">比較</a></li>
         <li><a href="#faq">安全・Q&amp;A</a></li>
       </ul>
 
       <div class="nav-actions">
         <a href="#webflasher" class="btn btn-cyan btn-sm" id="navPrimaryCta">ブラウザで書き込む</a>
-        <a href="#downloads" class="btn btn-outline btn-sm" id="navSecondaryCta">v4.1.4 DL</a>
+        <a href="#downloads" class="btn btn-outline btn-sm" id="navSecondaryCta">v4.1.5 DL</a>
       </div>
     </div>
   </header>
@@ -55,11 +56,10 @@
             <span class="pulse"></span>
             <span>技適取得済み汎用マイコンでつくる<span class="ib">自作 FPV</span></span>
           </div>
-          <span class="pill pill-cyan" style="padding:6px 12px; font-size:0.78rem; font-family:var(--font-sans);">屋内・短距離通信用</span>
         </div>
 
         <h1>
-          <span class="ib">汎用マイコンが、</span><br />
+          <span class="ib">汎用マイコンが</span><br />
           <span class="grad">軽快なFPVシステム</span><span class="ib">に変わる。</span>
         </h1>
 
@@ -69,7 +69,7 @@
 
         <div class="hero-ctas">
           <a href="#webflasher" class="btn btn-primary" id="heroPrimaryCta">⚡ Webブラウザから直接書き込む</a>
-          <a href="#downloads" class="btn btn-outline" id="heroSecondaryCta">📦 v4.1.4 フルパッケージをDL</a>
+          <a href="#downloads" class="btn btn-outline" id="heroSecondaryCta">📦 v4.1.5 フルパッケージをDL</a>
         </div>
 
         <div class="hero-stats">
@@ -515,7 +515,7 @@
       <!-- Panel 4: RX Analog CVBS VRX -->
       <div class="wiring-panel" id="wiring-panel-rx-cvbs">
         <div class="wiring-svg-frame">
-          <img src="./assets/illustrations/wiring_rx_cvbs.svg" alt="受信側 XIAO ESP32S3 と M5Stack ATOM Lite と 9ピンベイの配線イラスト" />
+          <img src="./assets/illustrations/wiring_rx_cvbs.svg?v=4.1.5" alt="受信側 XIAO ESP32S3 と M5Stack ATOM Lite と 9ピンベイの配線イラスト" />
         </div>
         <div class="table-scroll">
           <table class="responsive-table">
@@ -555,14 +555,20 @@
               <tr>
                 <td data-label="XIAO側">接続なし</td>
                 <td data-label="ATOM側"><strong><code>G25</code> → <code>75〜150Ω抵抗</code></strong></td>
-                <td data-label="9ピンベイ"><strong>下から4番 (<code>4: VIDEO IN</code>)</strong></td>
+                <td data-label="9ピンベイ"><strong>下から6番 (<code>6: VIDEO IN</code>)</strong></td>
                 <td>NTSCアナログ映像出力（直列抵抗を1本挟む）</td>
               </tr>
               <tr>
-                <td data-label="XIAO側"><strong><code>5V</code> / <code>GND</code></strong></td>
-                <td data-label="ATOM側"><strong><code>5V</code> / <code>GND</code></strong></td>
-                <td data-label="9ピンベイ"><strong>一番下 (<code>1: +5V</code>) / 下から2番 (<code>2: GND</code>)</strong></td>
-                <td>共通電源（※<strong>9ピンベイは下から1〜9番。ゴーグル装着中のUSB接続は絶対禁止</strong>）</td>
+                <td data-label="XIAO側"><strong><code>5V</code></strong></td>
+                <td data-label="ATOM側"><strong><code>5V</code></strong></td>
+                <td data-label="9ピンベイ"><strong>一番下 (<code>1: +5V</code>)</strong></td>
+                <td>ゴーグル5V給電（※<strong>ゴーグル装着中のUSB接続は絶対禁止</strong>）</td>
+              </tr>
+              <tr>
+                <td data-label="XIAO側"><strong><code>GND</code></strong></td>
+                <td data-label="ATOM側"><strong><code>GND</code></strong></td>
+                <td data-label="9ピンベイ"><strong>下から3番 (<code>3: GND</code>)</strong></td>
+                <td>共通グランド（※<strong>9ピンベイは下から1〜9番。差し込み前にテスター実測必須</strong>）</td>
               </tr>
             </tbody>
           </table>
@@ -638,36 +644,51 @@
         <!-- Direct Video Player -->
         <div class="dvr-direct-stage">
           <div class="dvr-direct-video-wrap">
-            <video id="dvrDirectVideo" src="./assets/videos/dvr_acro_latency.mp4" autoplay muted loop playsinline controls></video>
+            <video id="dvrDirectVideo" src="./assets/videos/dvr_gym_range.mp4" autoplay muted loop playsinline controls></video>
           </div>
           <div class="dvr-direct-caption">
             <div>
-              <strong id="dvrDirectTitle">① 室内アクロフライト（レスポンス参考）</strong>
-              <div id="dvrDirectDesc" style="font-size:0.8rem; color:var(--text-muted);">実測約53msでの室内切り返し・アクロ飛行のDVR録画例</div>
+              <strong id="dvrDirectTitle">① 体育館レンジテスト（RXロッドアンテナ交換済）</strong>
+              <div id="dvrDirectDesc" style="font-size:0.8rem; color:var(--text-muted);">RX側をロッドアンテナへ交換した距離テスト。広い体育館でも安定した通信距離を確認</div>
             </div>
             <span class="pill pill-cyan">実機DVRキャプチャ</span>
           </div>
         </div>
 
-        <!-- Lightweight DVR Playlist -->
+        <!-- Lightweight DVR Playlist (7 clips: 3 rod-antenna showcase + 4 indoor/VR/frameless) -->
         <div class="dvr-playlist">
-          <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyber-cyan); margin-bottom:2px;">
+          <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--cyber-cyan); margin-bottom:2px;">
             SELECT DVR SAMPLE（タップで映像切替）
           </div>
-          <button class="dvr-btn active" type="button" data-video="./assets/videos/dvr_acro_latency.mp4">
-            <strong>① 室内アクロフライト（レスポンス参考）</strong>
+          <button class="dvr-btn antenna-featured active" type="button" data-video="./assets/videos/dvr_gym_range.mp4">
+            <div class="dvr-tag-ant">📡 RXロッドアンテナ効果</div>
+            <strong>① 体育館レンジテスト（アンテナ交換済）</strong>
+            <span>RX側をロッドアンテナへ交換した距離テスト。広い体育館でも安定した通信距離を確認</span>
+          </button>
+          <button class="dvr-btn antenna-featured" type="button" data-video="./assets/videos/dvr_structure_stable.mp4">
+            <div class="dvr-tag-ant">📡 RXロッドアンテナ効果</div>
+            <strong>② 遠距離・構造物近くでも映像安定（アンテナ交換済）</strong>
+            <span>アナログシステムではノイズが乗っていた場所でも、VTX-BOYではあまりノイズなく安定</span>
+          </button>
+          <button class="dvr-btn antenna-featured" type="button" data-video="./assets/videos/dvr_remote_acro.mp4">
+            <div class="dvr-tag-ant">📡 RXロッドアンテナ効果</div>
+            <strong>③ 遠距離アクロバティック飛行テスト（アンテナ交換済）</strong>
+            <span>ある程度の距離が離れた場所でも、そのままアクロバティック飛行が可能</span>
+          </button>
+          <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_acro_latency.mp4">
+            <strong>④ 室内アクロフライト（レスポンス参考）</strong>
             <span>実測約53msでの室内切り返し・アクロ飛行のDVR録画例</span>
           </button>
           <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_acro_60fps.mp4">
-            <strong>② 室内アクロフライト（滑らか60fpsモード参考）</strong>
+            <strong>⑤ 室内アクロフライト（滑らか60fpsモード参考）</strong>
             <span>高フレームレート設定での滑らかな室内フライト例</span>
           </button>
           <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_android_2eye.mp4">
-            <strong>③ Android版 2眼VRゴーグルモード表示例</strong>
+            <strong>⑥ Android版 2眼VRゴーグルモード表示例</strong>
             <span>スマホVRゴーグル装着用の左右2眼表示（倍率・IPD調整対応）</span>
           </button>
           <button class="dvr-btn" type="button" data-video="./assets/videos/dvr_frameless.mp4">
-            <strong>④ フレームレス DVR（映像のみ保存モード）</strong>
+            <strong>⑦ フレームレス DVR（映像のみ保存モード）</strong>
             <span>DVR:VID ONLY 選択時のすっきりした映像単体MP4録画例</span>
           </button>
         </div>
@@ -686,7 +707,7 @@
           <img src="./assets/images/pc_viewer_manual.png" alt="PC版ビューア 操作ガイド図解" />
         </div>
         <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
-          マウスクリックのほか、キーボードショートカット（<code>F</code>:フルスクリーン / <code>H</code>:HUD / <code>P</code>:画質 <code>STD→HQ40→HQ60</code> / <code>[</code> <code>]</code>:CH1〜13変更 / <code>C</code>:40⇔30FPS / <code>T</code>:WIFI⇔TEST / <code>R</code>:MP4録画 / <code>M</code>:録画範囲切替）に対応。録画ファイルは <code>recordings\</code> フォルダへ保存されます。
+          マウスクリックのほか、キーボードショートカット（<code>F</code>:フルスクリーン / <code>H</code>:HUD / <code>P</code>:画質・通信プロファイル <code>LR6M→STD→HQ40→HQ60</code> / <code>[</code> <code>]</code>:CH1〜13変更 / <code>C</code>:40⇔30FPS / <code>T</code>:WIFI⇔TEST / <code>R</code>:MP4録画 / <code>M</code>:録画範囲切替）に対応。録画ファイルは <code>recordings\</code> フォルダへ保存されます。
         </p>
       </div>
 
@@ -737,7 +758,7 @@
         <div class="sec-kicker">STEP 04 // BROWSER WEBSERIAL FLASHER</div>
         <h2><span class="ib">ブラウザから直接</span><span class="ib">ファームウェア書き込み</span></h2>
         <p>
-          PlatformIO や Python、専用ソフトのインストールは不要です。PC版の <strong>Google Chrome / Microsoft Edge</strong> から、USB-C で繋いだ各基板へワンクリックで最新ファームウェア（v4.1.4）を書き込めます。
+          PlatformIO や Python、専用ソフトのインストールは不要です。PC版の <strong>Google Chrome / Microsoft Edge</strong> から、USB-C で繋いだ各基板へワンクリックで最新ファームウェア（v4.1.5）を書き込めます。
         </p>
       </div>
 
@@ -749,7 +770,7 @@
         <!-- Mobile quick redirect CTA shown when mobile browser doesn't support WebSerial -->
         <div class="ws-mobile-dl-cta">
           <a href="#downloads" class="btn btn-primary" style="width:100%;">
-            📦 アプリ・v4.1.4 配布パッケージへ進む
+            📦 アプリ・v4.1.5 配布パッケージへ進む
           </a>
         </div>
 
@@ -784,7 +805,7 @@
 
           <div class="ws-action-row">
             <button class="btn btn-cyan" id="wsFlashBtn" type="button">
-              ⚡ COMポートを選択して書き込む (v4.1.4)
+              ⚡ COMポートを選択して書き込む (v4.1.5)
             </button>
             <button class="btn btn-outline" id="wsCancelBtn" type="button" hidden>
               中断する
@@ -804,7 +825,7 @@
             </div>
           </div>
 
-          <pre class="ws-log" id="wsLogOutput">[VTX-BOY WebSerial Flasher v4.1.4 Ready]
+          <pre class="ws-log" id="wsLogOutput">[VTX-BOY WebSerial Flasher v4.1.5 Ready]
 ・パターンA（デジタル専用）は「TX」と「RX-RF」の 2 枚に書き込めば完了です。
 ・パターンB（アナログ併用）は「TX」「RX-RF」「RX-CVBS」の 3 枚すべてに順番に書き込んでください。
 </pre>
@@ -828,7 +849,7 @@
     <div class="container">
       <div class="sec-header">
         <div class="sec-kicker">STEP 05 // DOWNLOADS</div>
-        <h2><span class="ib">ビューアアプリ ＆</span> <span class="ib">配布パッケージ (v4.1.4)</span></h2>
+        <h2><span class="ib">ビューアアプリ ＆</span> <span class="ib">配布パッケージ (v4.1.5)</span></h2>
         <p>
           PC版ビューア・Android版アプリ（APK）・Windows用スタンドアロン書込ツール（<code>vtx_boy_flasher.exe</code>）をまとめた配布パッケージと個別ファイルです。
         </p>
@@ -839,17 +860,17 @@
         <div class="dl-card featured">
           <div>
             <span class="pill pill-purple">Windows PC / 一括セット</span>
-            <h3>VTX-BOY v4.1.4 フル配布パッケージ</h3>
+            <h3>VTX-BOY v4.1.5 フル配布パッケージ</h3>
             <p>
               Windows用デジタルビューア（<code>vtx_boy_viewer.exe</code> + <code>SDL3.dll</code>）、オフラインでも使えるWindows用フラッシャー（<code>vtx_boy_flasher.exe</code>）、Android版APK、ご利用ガイド（README）をすべて同梱しています。
             </p>
           </div>
           <div>
             <div class="hash-line" style="margin-bottom:12px;">
-              SHA-256: f4c62c1c2e13126b746169033dfd2089e3ca4b1caafdf26d95a55ff37af91c9b
+              SHA-256: bb5d4a924159e0aa344b00c23b776d07b938f50cdbfedba16293a97c459d9148
             </div>
-            <a href="./downloads/vtx-boy-dist-v4.1.4.zip" download class="btn btn-primary" style="width:100%;">
-              ⬇ vtx-boy-dist-v4.1.4.zip (6.43 MB)
+            <a href="./downloads/vtx-boy-dist-v4.1.5.zip" download class="btn btn-primary" style="width:100%;">
+              ⬇ vtx-boy-dist-v4.1.5.zip (6.43 MB)
             </a>
           </div>
         </div>
@@ -858,17 +879,17 @@
         <div class="dl-card">
           <div>
             <span class="pill pill-cyan">Android 9 以上対応</span>
-            <h3>Android 版 USB-OTG ビューア (v4.1.4)</h3>
+            <h3>Android 版 USB-OTG ビューア (v4.1.5)</h3>
             <p>
               スマホ単体での低遅延ビューア表示・MP4録画（ギャラリー自動登録）・スマホ用VRゴーグル向け <strong>2眼表示モード（<code>2EYE</code>）</strong> を搭載した署名済み APK です。スマホから直接ダウンロードしてインストールできます。
             </p>
           </div>
           <div>
             <div class="hash-line" style="margin-bottom:12px;">
-              SHA-256: 0eff5e80bf00ae13495a4acdff51540972569639ed9b9fffb50c0759c9c76fac
+              SHA-256: 1b17f659ba34ce30dfbd2185b3b79ef3fd8b452ab66b99f81792fc57dbe68176
             </div>
-            <a href="./downloads/VTX-BOY-Viewer-v4.1.4.apk" download class="btn btn-cyan" style="width:100%;">
-              ⬇ VTX-BOY-Viewer-v4.1.4.apk (4.96 MB)
+            <a href="./downloads/VTX-BOY-Viewer-v4.1.5.apk" download class="btn btn-cyan" style="width:100%;">
+              ⬇ VTX-BOY-Viewer-v4.1.5.apk (4.96 MB)
             </a>
           </div>
         </div>
@@ -913,8 +934,173 @@
     </div>
   </section>
 
+  <!-- ==================== CHAPTER 08.5: TARGET USERS & COMPARISON ==================== -->
+  <section class="section section-alt" id="comparison">
+    <div class="container">
+      <div class="sec-header">
+        <div class="sec-kicker">WHO IT IS FOR &amp; COMPARISON</div>
+        <h2><span class="ib">ターゲットユーザー ＆</span> <span class="ib">他システムとの比較</span></h2>
+        <p>
+          VTX-BOY がどんな人にフィットするのか、既存のアナログ・商用デジタルFPVや一般的なWi-Fiカメラと比べた強み・弱みを率直にまとめました。
+        </p>
+      </div>
+
+      <!-- Target Users -->
+      <div class="target-grid">
+        <div class="target-card">
+          <div class="t-icon">🚀</div>
+          <h3>FPV をとりあえずやってみたい人</h3>
+          <p>いきなり高価なゴーグルや専用デジタル機を揃える前に、まずは少ない初期投資で FPV 操縦の世界を気軽に体験してみたい方に最適です。</p>
+        </div>
+        <div class="target-card">
+          <div class="t-icon">📡</div>
+          <h3>無線局の開局がまだだけどFPV をすぐやりたい人</h3>
+          <p>アマチュア無線免許の取得や無線局の開局手続きが完了するまでのあいだ、技適取得済みマイコンですぐに飛ばして練習を始めたい方にぴったりです。</p>
+        </div>
+        <div class="target-card">
+          <div class="t-icon">🏎️</div>
+          <h3>免許を取るほどではないが工作に載せたい人</h3>
+          <p>ドローンに限らず、自作のラジコンカーやおもちゃ・ロボットに、軽くて低遅延な FPV 映像システムを試しに載せて遊びたい方におすすめです。</p>
+        </div>
+      </div>
+
+      <!-- Strengths & Weaknesses -->
+      <div class="pros-cons-grid">
+        <div class="pc-box pros">
+          <h3>✨ VTX-BOY の強み</h3>
+          <ul class="pc-list">
+            <li><strong>圧倒的に安い</strong>：VTX・VRX の全システムを構築しても <strong>1万円未満</strong>。アナログ・商用デジタルではゴーグル／VRX が高価なため 10 万円以上かかることも珍しくありません。</li>
+            <li><strong>免許不要で手軽</strong>：技適取得済みの汎用マイコンのみで完結し、無線局の開局手続きなしで始められます。</li>
+            <li><strong>スマホ・FPVゴーグル両対応</strong>：手持ちのスマホ（2眼VR）や PC だけで始められ、後から既存のアナログ FPV ゴーグルにも対応できます。</li>
+            <li><strong>他 Wi-Fi 映像伝送より低遅延・途切れに強く軽量</strong>：一般的な Wi-Fi カメラ工作と比べて遅延が小さく映像断にも強いため操縦が続けやすく、搭載重量も極めて軽量です。</li>
+          </ul>
+        </div>
+
+        <div class="pc-box cons">
+          <h3>⚖️ VTX-BOY の弱み（割り切りポイント）</h3>
+          <ul class="pc-list">
+            <li><strong>画質は控えめ</strong>：HQVGA 相当の解像度のため、従来のアナログ FPV システムよりも少し解像度が劣るレベルです。</li>
+            <li><strong>極低遅延システムには劣る</strong>：FPV 操縦を継続できる実用レベル（実測約 53ms）にとどまるため、極低遅延なアナログシステムや <strong>HDZero / Walksnail / DJI</strong> には劣ります（ただし <strong>Walksnail Ascent</strong> や <strong>BetaFPV P1</strong> とは勝負できるレベルです）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visual Positioning Chart (SVG) -->
+      <div class="compare-chart-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h3 style="margin:0; font-size:1.06rem;">📊 ポジショニングチャート（導入コストの手軽さ × FPV操縦レスポンス）</h3>
+          <span class="pill pill-cyan">右上ほど手軽＆低遅延</span>
+        </div>
+
+        <svg viewBox="0 0 860 360" xmlns="http://www.w3.org/2000/svg" font-family="'Noto Sans JP', 'JetBrains Mono', sans-serif" role="img" aria-label="VTX-BOYと他FPVシステムのコスト・遅延比較チャート">
+          <defs>
+            <linearGradient id="chartBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#090e1c"/>
+              <stop offset="100%" stop-color="#10172b"/>
+            </linearGradient>
+          </defs>
+          <rect width="860" height="360" rx="14" fill="url(#chartBg)" stroke="rgba(138,156,255,0.2)"/>
+
+          <!-- Grid lines -->
+          <g stroke="rgba(138,156,255,0.12)" stroke-dasharray="4 4">
+            <line x1="90" y1="60" x2="810" y2="60"/>
+            <line x1="90" y1="125" x2="810" y2="125"/>
+            <line x1="90" y1="190" x2="810" y2="190"/>
+            <line x1="90" y1="255" x2="810" y2="255"/>
+            <line x1="270" y1="40" x2="270" y2="305"/>
+            <line x1="450" y1="40" x2="450" y2="305"/>
+            <line x1="630" y1="40" x2="630" y2="305"/>
+          </g>
+
+          <!-- Axes -->
+          <line x1="90" y1="305" x2="815" y2="305" stroke="#6e7ca3" stroke-width="2"/>
+          <line x1="90" y1="35" x2="90" y2="305" stroke="#6e7ca3" stroke-width="2"/>
+          <polygon points="822,305 811,299 811,311" fill="#6e7ca3"/>
+          <polygon points="90,28 84,39 96,39" fill="#6e7ca3"/>
+
+          <!-- Axis Labels -->
+          <text x="450" y="342" fill="#a5b2d4" font-size="12.5" font-weight="700" text-anchor="middle">導入の手軽さ・コストの安さ（左：10万円〜・免許等必要  ←────→  右：1万円未満・免許不要）</text>
+          <text x="26" y="172" fill="#a5b2d4" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-90 26 172)">低遅延・操縦レスポンス（上ほど低遅延）</text>
+
+          <!-- Highlight Zone for VTX-BOY (same latency Y as Ascent/P1, same cost X as Wi-Fi DIY) -->
+          <ellipse cx="675" cy="156" rx="98" ry="44" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.45)" stroke-dasharray="5 4"/>
+
+          <!-- Plot 1: Analog / HDZero (Ultra low latency, slightly cheaper than DJI/Walksnail) -->
+          <circle cx="255" cy="66" r="10" fill="#ff8ea2"/>
+          <text x="272" y="63" fill="#ffffff" font-size="12.5" font-weight="700">アナログFPV / HDZero</text>
+          <text x="272" y="79" fill="#9aa7c7" font-size="10.5">極低遅延・高コスト(ゴーグル高価) / 要開局</text>
+
+          <!-- Plot 2: DJI / Walksnail (More expensive than Analog -> placed further left!) -->
+          <circle cx="165" cy="116" r="10" fill="#876aff"/>
+          <text x="182" y="113" fill="#ffffff" font-size="12.5" font-weight="700">DJI / Walksnail</text>
+          <text x="182" y="129" fill="#9aa7c7" font-size="10.5">高画質・低遅延 / アナログより高価(10万円〜)</text>
+
+          <!-- Plot 3: Walksnail Ascent / BetaFPV P1 (Entry digital - same latency Y=156 as VTX-BOY) -->
+          <circle cx="445" cy="156" r="9.5" fill="#ffb020"/>
+          <text x="445" y="184" fill="#ffe2ad" font-size="12" font-weight="700" text-anchor="middle">Walksnail Ascent / BetaFPV P1</text>
+          <text x="445" y="200" fill="#9aa7c7" font-size="10.5" text-anchor="middle">エントリー帯デジタル（遅延がVTX-BOYと同等帯）</text>
+
+          <!-- Plot 4: Generic Wi-Fi Camera DIY (Same cost X=675 as VTX-BOY, but much higher latency) -->
+          <circle cx="675" cy="266" r="9.5" fill="#6e7ca3"/>
+          <text x="675" y="246" fill="#cfd6ec" font-size="12" font-weight="700" text-anchor="middle">一般的な Wi-Fi カメラ工作</text>
+          <text x="675" y="290" fill="#9aa7c7" font-size="10.5" text-anchor="middle">安価・免許不要だが遅延大＆途切れやすい</text>
+
+          <!-- Plot 5: VTX-BOY (Same latency Y=156 as Ascent/P1, same cost X=675 as Wi-Fi DIY!) -->
+          <circle cx="675" cy="156" r="14" fill="#00e5ff" stroke="#7cff3a" stroke-width="3"/>
+          <text x="675" y="131" fill="#7cff3a" font-size="14" font-weight="900" text-anchor="middle">★ VTX-BOY</text>
+          <text x="675" y="186" fill="#d8f9ff" font-size="11" font-weight="700" text-anchor="middle">1万円未満・免許不要・実測約53ms</text>
+        </svg>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="table-scroll">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>方式 / システム</th>
+              <th>全システム費用目安</th>
+              <th>免許・開局</th>
+              <th>遅延・操縦性</th>
+              <th>画質・特徴</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-vtxboy">
+              <td data-label="方式"><strong>★ VTX-BOY</strong></td>
+              <td data-label="費用目安"><strong style="color:var(--canopy-lime);">1万円未満</strong></td>
+              <td data-label="免許・開局"><strong style="color:var(--canopy-lime);">不要（技適マイコン）</strong></td>
+              <td data-label="遅延・操縦性">実測約53ms（アクロ可・映像断に強い）</td>
+              <td data-label="画質・特徴">HQVGA（アナログより少し劣る）・超軽量・スマホ/ゴーグル両対応</td>
+            </tr>
+            <tr>
+              <td data-label="方式"><strong>一般的な Wi-Fi 映像伝送</strong></td>
+              <td data-label="費用目安">数千円〜</td>
+              <td data-label="免許・開局">不要（技適品）</td>
+              <td data-label="遅延・操縦性">遅延大・映像断に弱くFPV操縦は困難</td>
+              <td data-label="画質・特徴">中〜高画質だが機体側が重くなりがち</td>
+            </tr>
+            <tr>
+              <td data-label="方式"><strong>アナログ FPV</strong></td>
+              <td data-label="費用目安">ゴーグル含め高価（〜10万円超）</td>
+              <td data-label="免許・開局">必要（アマチュア無線等）</td>
+              <td data-label="遅延・操縦性">極低遅延（最速クラス）</td>
+              <td data-label="画質・特徴">SD画質・障害物や構造物付近でアナログノイズが乗りやすい</td>
+            </tr>
+            <tr>
+              <td data-label="方式"><strong>商用デジタル（DJI / HDZero / Walksnail等）</strong></td>
+              <td data-label="費用目安">10万円以上</td>
+              <td data-label="免許・開局">方式により要免許・開局等</td>
+              <td data-label="遅延・操縦性">極低〜低遅延（※Ascent / P1等はVTX-BOYと勝負圏）</td>
+              <td data-label="画質・特徴">高精細HD画質だが専用VRX・ゴーグルが高価</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== CHAPTER 09: SAFETY & TROUBLESHOOTING ==================== -->
-  <section class="section section-alt" id="faq">
+  <section class="section" id="faq">
     <div class="container">
       <div class="sec-header">
         <div class="sec-kicker">SAFETY &amp; TROUBLESHOOTING</div>
@@ -947,9 +1133,9 @@
         </div>
 
         <div class="safety-card advice">
-          <h4>🏠 【推奨】ELRS 送信出力 25mW 設定 ＆ 同室内でのフライト</h4>
+          <h4>🏠 【推奨】標準アンテナ使用時：ELRS 25mW 設定 ＆ 同室内でのフライト</h4>
           <p>
-            同じ 2.4GHz 帯を使用する ELRS プロポを高出力で近づけると映像がコマ落ちしやすくなります。ELRS 送信出力は <strong><code>25mW</code></strong> に下げ、壁越しの減衰を避けて<strong>同じ部屋の中</strong>で飛行することを推奨します。
+            RX-RF 側をロッドアンテナへ交換せず<strong>標準の付属アンテナのまま使用する場合</strong>は、壁越しの減衰を避けて<strong>同じ部屋の中</strong>で飛行し、2.4GHz 帯を共用する ELRS 送信機の出力も <strong><code>25mW</code></strong> に下げることを推奨します（※RX 側を別売の 2.4GHz ロッドアンテナへ交換すると、貫通力・飛距離が大きく向上します）。
           </p>
         </div>
       </div>
@@ -1009,7 +1195,7 @@
         <details class="faq-item" data-cat="video">
           <summary>アナログゴーグルに何も映らない、またはカラーバー画面のまま変わらない</summary>
           <div class="faq-ans">
-            ・<strong>何も映らない場合</strong>：まず ATOM Lite 単体でカラーバーが出るか確認し、<code>G25 → 75〜150Ω抵抗 → ベイ下から4番(VIDEO)</code> および <code>GND</code>、ゴーグル側のピン配列向きをテスターで再確認してください。<br />
+            ・<strong>何も映らない場合</strong>：まず ATOM Lite 単体でカラーバーが出るか確認し、<code>G25 → 75〜150Ω抵抗 → ベイ下から6番(VIDEO)</code> および <code>GND（3番）</code>、ゴーグル側のピン配列向きをテスターで再確認してください。<br />
             ・<strong>カラーバーは出るが映像にならない場合</strong>：<code>RX-RF</code> ⇔ <code>ATOM Lite</code> 間の配線4本（<code>D8-G23</code>, <code>D10-G33</code>, <code>D6-G19</code>, <code>D7-G22</code>）に誤配線がないか確認し、<strong>必ず 5cm 以内の短い配線</strong>で繋ぎ直してください。
           </div>
         </details>
@@ -1026,7 +1212,7 @@
         <details class="faq-item" data-cat="video">
           <summary>プロポ（ELRS）を近づけるとコマ落ちしたり画質が荒れたりする</summary>
           <div class="faq-ans">
-            同じ 2.4GHz 帯を使う ELRS の高出力電波による干渉です。ELRS プロポ側の送信出力（TX Power）を <strong><code>25mW</code></strong> に下げ、同じ部屋の中で飛行してください。また、ビューアの B ボタンで目標レートを <code>30FPS</code> に切り替えるとより粘り強く安定します。
+            同じ 2.4GHz 帯を使う ELRS の高出力電波による干渉です。ELRS プロポ側の送信出力（TX Power）を <strong><code>25mW</code></strong> に下げてください（標準アンテナ使用時は同室内での飛行を推奨、RX 側をロッドアンテナへ交換すると安定性が大きく向上します）。また、ビューアの B ボタンで目標レートを <code>30FPS</code> に切り替えるとより粘り強く安定します。
           </div>
         </details>
 
@@ -1045,7 +1231,7 @@
     <div class="container">
       <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:10px; color:#fff; font-family:var(--font-display); font-weight:800;">
         <img src="./assets/images/icon_round.png" alt="VTX-BOY" style="width:28px; height:28px; border-radius:7px;" />
-        VTX-BOY FIRMWARE &amp; VIEWER SUITE v4.1.4
+        VTX-BOY FIRMWARE &amp; VIEWER SUITE v4.1.5
       </div>
       <p style="margin:0 0 10px;">
         各地域の電波法規を遵守し、必ず技適条件を満たす付属専用アンテナを接続して安全にフライトをお楽しみください。
@@ -1058,7 +1244,7 @@
 
   <div class="toast" id="toast">コピーしました</div>
 
-  <script src="./js/app.js?v=4.1.4d"></script>
-  <script src="./js/webserial-flasher.js?v=4.1.4d"></script>
+  <script src="./js/app.js?v=4.1.5"></script>
+  <script src="./js/webserial-flasher.js?v=4.1.5"></script>
 </body>
 </html>
