@@ -1712,6 +1712,9 @@ tr.row-vtxboy td {
 }
 
 /* ==================== SNS SHARE BAR ==================== */
+.hero-media-col {
+  min-width: 0;
+}
 .hero-share-row {
   display: flex;
   align-items: center;
@@ -1719,8 +1722,6 @@ tr.row-vtxboy td {
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(138, 156, 255, 0.14);
 }
 .share-label {
   font-family: var(--font-mono);
