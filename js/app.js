@@ -24,7 +24,7 @@
     const heroSecondary = document.getElementById("heroSecondaryCta");
     if (heroPrimary) {
       heroPrimary.href = "#downloads";
-      heroPrimary.innerHTML = "📦 アプリ・v4.1.5 パッケージをDL";
+      heroPrimary.innerHTML = "📦 アプリ・v5.0.1 パッケージをDL";
     }
     if (heroSecondary) {
       heroSecondary.href = "#wiring";

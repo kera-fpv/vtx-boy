@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://kera-fpv.github.io/vtx-boy/" />
   <meta property="og:title" content="VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
   <meta property="og:description" content="1万円未満・免許不要！Seeed XIAO ESP32S3 / M5Stack ATOM Lite でつくる低遅延自作FPVシステム。PC・Android 2眼VR・既存アナログゴーグル両対応、ブラウザから直接ファーム書込可能。" />
-  <meta property="og:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png" />
+  <meta property="og:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png?v=5.0.1" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="VTX-BOY 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
@@ -21,13 +21,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VTX-BOY | 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
   <meta name="twitter:description" content="1万円未満・免許不要！Seeed XIAO ESP32S3 / M5Stack ATOM Lite でつくる低遅延自作FPVシステム。PC・Android 2眼VR・アナログゴーグル両対応、ブラウザから直接書込OK。" />
-  <meta name="twitter:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png" />
+  <meta name="twitter:image" content="https://kera-fpv.github.io/vtx-boy/assets/images/ogp_card.png?v=5.0.1" />
   <meta name="twitter:image:alt" content="VTX-BOY 汎用ESP32-S3マイコンで楽しむ自作FPVシステム" />
-  <link rel="icon" type="image/png" href="./assets/images/icon_round.png" />
+  <link rel="icon" type="image/png" href="./assets/images/icon_square.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=4.1.5d" />
+  <link rel="stylesheet" href="./css/style.css?v=5.0.1" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -36,9 +36,9 @@
   <header class="navbar">
     <div class="nav-inner">
       <a href="#top" class="nav-brand">
-        <img src="./assets/images/icon_round.png" alt="VTX-BOY" />
+        <img src="./assets/images/icon_square.png" alt="VTX-BOY" />
         <span class="brand-text">VTX-BOY</span>
-        <span class="ver">v4.1.5</span>
+        <span class="ver">v5.0.1</span>
       </a>
 
       <ul class="nav-links">
@@ -55,7 +55,7 @@
 
       <div class="nav-actions">
         <a href="#webflasher" class="btn btn-cyan btn-sm" id="navPrimaryCta">ブラウザで書き込む</a>
-        <a href="#downloads" class="btn btn-outline btn-sm" id="navSecondaryCta">v4.1.5 DL</a>
+        <a href="#downloads" class="btn btn-outline btn-sm" id="navSecondaryCta">v5.0.1 DL</a>
       </div>
     </div>
   </header>
@@ -74,6 +74,7 @@
             <span class="pulse"></span>
             <span>技適取得済み汎用マイコンでつくる<span class="ib">自作 FPV</span></span>
           </div>
+          <span class="hero-eyebrow hero-eyebrow-license">無線免許不要</span>
         </div>
 
         <h1>
@@ -87,7 +88,7 @@
 
         <div class="hero-ctas">
           <a href="#webflasher" class="btn btn-primary" id="heroPrimaryCta">⚡ Webブラウザから直接書き込む</a>
-          <a href="#downloads" class="btn btn-outline" id="heroSecondaryCta">📦 v4.1.5 フルパッケージをDL</a>
+          <a href="#downloads" class="btn btn-outline" id="heroSecondaryCta">📦 v5.0.1 フルパッケージをDL</a>
         </div>
 
         <div class="hero-stats">
@@ -557,7 +558,7 @@
       <!-- Panel 4: RX Analog CVBS VRX -->
       <div class="wiring-panel" id="wiring-panel-rx-cvbs">
         <div class="wiring-svg-frame">
-          <img src="./assets/illustrations/wiring_rx_cvbs.svg?v=4.1.5" alt="受信側 XIAO ESP32S3 と M5Stack ATOM Lite と 9ピンベイの配線イラスト" />
+          <img src="./assets/illustrations/wiring_rx_cvbs.svg?v=5.0.1" alt="受信側 XIAO ESP32S3 と M5Stack ATOM Lite と 9ピンベイの配線イラスト" />
         </div>
         <div class="table-scroll">
           <table class="responsive-table">
@@ -800,7 +801,7 @@
         <div class="sec-kicker">STEP 04 // BROWSER WEBSERIAL FLASHER</div>
         <h2><span class="ib">ブラウザから直接</span><span class="ib">ファームウェア書き込み</span></h2>
         <p>
-          PlatformIO や Python、専用ソフトのインストールは不要です。PC版の <strong>Google Chrome / Microsoft Edge</strong> から、USB-C で繋いだ各基板へワンクリックで最新ファームウェア（v4.1.5）を書き込めます。
+          PlatformIO や Python、専用ソフトのインストールは不要です。PC版の <strong>Google Chrome / Microsoft Edge</strong> から、USB-C で繋いだ各基板へワンクリックで最新ファームウェア（v5.0.1）を書き込めます。
         </p>
       </div>
 
@@ -812,7 +813,7 @@
         <!-- Mobile quick redirect CTA shown when mobile browser doesn't support WebSerial -->
         <div class="ws-mobile-dl-cta">
           <a href="#downloads" class="btn btn-primary" style="width:100%;">
-            📦 アプリ・v4.1.5 配布パッケージへ進む
+            📦 アプリ・v5.0.1 配布パッケージへ進む
           </a>
         </div>
 
@@ -847,7 +848,7 @@
 
           <div class="ws-action-row">
             <button class="btn btn-cyan" id="wsFlashBtn" type="button">
-              ⚡ COMポートを選択して書き込む (v4.1.5)
+              ⚡ COMポートを選択して書き込む (v5.0.1)
             </button>
             <button class="btn btn-outline" id="wsCancelBtn" type="button" hidden>
               中断する
@@ -867,7 +868,7 @@
             </div>
           </div>
 
-          <pre class="ws-log" id="wsLogOutput">[VTX-BOY WebSerial Flasher v4.1.5 Ready]
+          <pre class="ws-log" id="wsLogOutput">[VTX-BOY WebSerial Flasher v5.0.1 Ready]
 ・パターンA（デジタル専用）は「TX」と「RX-RF」の 2 枚に書き込めば完了です。
 ・パターンB（アナログ併用）は「TX」「RX-RF」「RX-CVBS」の 3 枚すべてに順番に書き込んでください。
 </pre>
@@ -891,7 +892,7 @@
     <div class="container">
       <div class="sec-header">
         <div class="sec-kicker">STEP 05 // DOWNLOADS</div>
-        <h2><span class="ib">ビューアアプリ ＆</span> <span class="ib">配布パッケージ (v4.1.5)</span></h2>
+        <h2><span class="ib">ビューアアプリ ＆</span> <span class="ib">配布パッケージ (v5.0.1)</span></h2>
         <p>
           PC版ビューア・Android版アプリ（APK）・Windows用スタンドアロン書込ツール（<code>vtx_boy_flasher.exe</code>）をまとめた配布パッケージと個別ファイルです。
         </p>
@@ -902,17 +903,17 @@
         <div class="dl-card featured">
           <div>
             <span class="pill pill-purple">Windows PC / 一括セット</span>
-            <h3>VTX-BOY v4.1.5 フル配布パッケージ</h3>
+            <h3>VTX-BOY v5.0.1 フル配布パッケージ</h3>
             <p>
               Windows用デジタルビューア（<code>vtx_boy_viewer.exe</code> + <code>SDL3.dll</code>）、オフラインでも使えるWindows用フラッシャー（<code>vtx_boy_flasher.exe</code>）、Android版APK、ご利用ガイド（README）をすべて同梱しています。
             </p>
           </div>
           <div>
             <div class="hash-line" style="margin-bottom:12px;">
-              SHA-256: bb5d4a924159e0aa344b00c23b776d07b938f50cdbfedba16293a97c459d9148
+              SHA-256: e397b76439176835350ed224a75674ff8ca3b3afae6ca2c6949a01901af83e32
             </div>
-            <a href="./downloads/vtx-boy-dist-v4.1.5.zip" download class="btn btn-primary" style="width:100%;">
-              ⬇ vtx-boy-dist-v4.1.5.zip (6.43 MB)
+            <a href="./downloads/vtx-boy-dist-v5.0.1.zip" download class="btn btn-primary" style="width:100%;">
+              ⬇ vtx-boy-dist-v5.0.1.zip (6.44 MB)
             </a>
           </div>
         </div>
@@ -921,17 +922,17 @@
         <div class="dl-card">
           <div>
             <span class="pill pill-cyan">Android 9 以上対応</span>
-            <h3>Android 版 USB-OTG ビューア (v4.1.5)</h3>
+            <h3>Android 版 USB-OTG ビューア (v5.0.1)</h3>
             <p>
               スマホ単体での低遅延ビューア表示・MP4録画（ギャラリー自動登録）・スマホ用VRゴーグル向け <strong>2眼表示モード（<code>2EYE</code>）</strong> を搭載した署名済み APK です。スマホから直接ダウンロードしてインストールできます。
             </p>
           </div>
           <div>
             <div class="hash-line" style="margin-bottom:12px;">
-              SHA-256: 1b17f659ba34ce30dfbd2185b3b79ef3fd8b452ab66b99f81792fc57dbe68176
+              SHA-256: e5c9307f958c42d06e4ed64aa44a1af3d3b9f25403b4891111b0cfc8c93659a2
             </div>
-            <a href="./downloads/VTX-BOY-Viewer-v4.1.5.apk" download class="btn btn-cyan" style="width:100%;">
-              ⬇ VTX-BOY-Viewer-v4.1.5.apk (4.96 MB)
+            <a href="./downloads/VTX-BOY-Viewer-v5.0.1.apk" download class="btn btn-cyan" style="width:100%;">
+              ⬇ VTX-BOY-Viewer-v5.0.1.apk (4.97 MB)
             </a>
           </div>
         </div>
@@ -1294,8 +1295,8 @@
       </div>
 
       <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:10px; color:#fff; font-family:var(--font-display); font-weight:800;">
-        <img src="./assets/images/icon_round.png" alt="VTX-BOY" style="width:28px; height:28px; border-radius:7px;" />
-        VTX-BOY FIRMWARE &amp; VIEWER SUITE v4.1.5
+        <img src="./assets/images/icon_square.png" alt="VTX-BOY" style="width:28px; height:28px; border-radius:7px;" />
+        VTX-BOY FIRMWARE &amp; VIEWER SUITE v5.0.1
       </div>
       <p style="margin:0 0 10px;">
         各地域の電波法規を遵守し、必ず技適条件を満たす付属専用アンテナを接続して安全にフライトをお楽しみください。
@@ -1308,7 +1309,7 @@
 
   <div class="toast" id="toast">コピーしました</div>
 
-  <script src="./js/app.js?v=4.1.5b"></script>
-  <script src="./js/webserial-flasher.js?v=4.1.5"></script>
+  <script src="./js/app.js?v=5.0.1"></script>
+  <script src="./js/webserial-flasher.js?v=5.0.1"></script>
 </body>
 </html>
